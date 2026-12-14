@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111910">
+<title>Berger Baumpflege · Die Eiche in 3D</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Mit Berger vom Wurzelansatz bis zur Spitze einer Eiche">
+ <canvas id="oakCanvas" role="img" aria-label="Dreidimensionale Stieleiche mit Wurzelanläufen, Astgabeln und belaubter Krone"></canvas>
+ <div class="light"></div><div id="skyShade" aria-hidden="true"></div>
+ <header>
+  <button class="brand" data-jump="0" aria-label="Berger Baumpflege – zurück zum Anfang">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g transform="rotate(-16 28 28)">
+      <path d="M25 2.8C34 2 38 6 43 9S54 18 53 27S51 41 45 45S33 54 24 52S9 46 6 40S1 27 4.5 18S15 4 25 2.8Z"/>
+      <path d="M24 7C31 5.3 36 10 41 12.8S49 19 48.5 26S47 38 42 41S32 49.8 24 48S13 43 10 38S6.2 26 9 19S17 9 24 7Z"/>
+      <path d="M24 12C30 10 34 14 38.5 16.3S45.3 22 44 29S41 36 36 40S23 45 17 39S11 27 13.4 21.3S18 14 24 12Z"/>
+      <path d="M25 16.5C30 15 33 18.5 36 20.5S41 28 36 33S26 41 20.5 35S16.7 26 18.5 22S22 17.4 25 16.5Z"/>
+      <path d="M26 21.7C29 20.6 36 25 33 29S25.6 34.6 23.2 30.7S22.5 22.8 26 21.7Z"/>
+      <path d="M28 27L37 51" stroke="#ff914a" stroke-width="2.4"/>
+    </g>
+   </svg>
+   <span><b>BERGER</b><span class="kind">BAUMPFLEGE</span></span>
+  </button>
+  <button id="orbit" aria-pressed="false" aria-label="Eiche frei drehen" title="Eiche frei drehen">
+   <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <path d="M4.6 8.6 14 3.2l9.4 5.4v10.8L14 24.8l-9.4-5.4ZM4.6 8.6 14 14l9.4-5.4M14 14v10.8"/><path stroke="var(--orange)" d="m9.3 6 9.4 5.4"/>
+   </svg>
+   <span>Frei drehen</span>
+  </button>
+  <button id="menu" aria-haspopup="dialog" aria-controls="route">Stationen
+   <svg viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M2 5H26M2 16H26"/><circle cx="18" cy="5" r="3" fill="var(--orange)" stroke="none"/><circle cx="8" cy="16" r="3" fill="var(--paper)" stroke="none"/></svg>
+  </button>
+ </header>
+ <article id="intro" class="copy shown">
+   <div class="arrive"><h1>Sie scrollen.<em>Ich klettere.</em></h1>
+   <p>Begleiten Sie mich vom Fuß einer alten Eiche bis zur Spitze ihrer Krone.</p></div>
+ </article>
+ <article id="wurzel" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 01 / 09</div>
+  <h2>Wurzelansatz</h2><p>Hier geht der Stamm in die Wurzeln über. Vor dem Aufstieg schaue ich, ob dieser Bereich frei liegt oder von Erde bedeckt ist.</p></div>
+ </article>
+ <article id="borke" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 02 / 09</div>
+  <h2>Borke</h2><p>Die tiefen Furchen sind typisch für eine alte Eiche. Ich schaue genauer hin, wenn sich große Stücke der Borke lösen.</p></div>
+ </article>
+ <article id="ast" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 03 / 09</div>
+  <h2>Astwunde</h2><p>Hier saß einmal ein Ast. Sehen Sie den Wulst am Rand? Von dort aus wächst neues Holz langsam über die alte Schnittfläche.</p></div>
+ </article>
+ <article id="krone" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 04 / 09</div>
+  <h2>Baumkrone</h2><p>Von unten verdeckt das Laub viele Äste. Hier oben am Seil sehe ich, welche Äste aneinanderreiben und wo Totholz hängt.</p></div>
+ </article>
+ <article id="astgabel" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 05 / 09</div>
+  <h2>Astgabel</h2><p>Hier teilt sich der Ast. Ich schaue mir die Gabel von beiden Seiten an. Manchmal entdecke ich erst von oben einen feinen Riss.</p></div>
+ </article>
+ <article id="feinaeste" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 06 / 09</div>
+  <h2>Feinäste</h2><p>Folgen Sie dem Ast bis zu den feinen Zweigen. Hier schaue ich, wo frische Blätter wachsen und welche Zweige kahl bleiben.</p></div>
+ </article>
+ <article id="eichenblatt" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 07 / 09</div>
+  <h2>Eichenblatt</h2><p>Sehen Sie die runden Bögen am Blattrand? Im Gegenlicht kann ich die feinen Blattadern bis dorthin verfolgen.</p></div>
+ </article>
+ <article id="triebspitze" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 08 / 09</div>
+  <h2>Triebspitze</h2><p>Weiter hinauf geht’s für mich nur mit den Augen. Das helle Grün an der Spitze ist erst in diesem Frühjahr gewachsen.</p></div>
+ </article>
+ <article id="kronendach" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 09 / 09</div>
+  <h2>Kronendach</h2><p>Von hier oben sehe ich über die Hügel. Wenn ich später am Boden stehe, finde ich diesen einen Trieb im Blätterdach kaum wieder.</p></div>
+ </article>
+ <article id="outro" class="copy" aria-hidden="true">
+  <div class="arrive"><h2 class="heroTitle">Jetzt zu<em>Ihrem Baum.</em></h2>
+  <p>Was ist Ihnen an Ihrem Baum aufgefallen? Schauen wir ihn uns gemeinsam an.</p></div>
+ </article>
+ <svg id="leader" aria-hidden="true" fill="none"><path pathLength="1" stroke="#fcf7e7b5" stroke-width="1.1" d="M0 0H0"/></svg>
+ <button id="pin" aria-expanded="false" aria-label="Informationen einblenden"><span></span></button>
+ <footer>
+  <button id="next"><span class="round"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M10 2V19M3 12L10 19L17 12"/></svg></span><span id="nextText">Aufstieg starten</span></button>
+  <div class="tree"><span>Stieleiche<em lang="la">Quercus robur</em></span>
+    <svg viewBox="0 0 60 68" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <g transform="rotate(32 30 33)">
+      <path d="M30 55C27 61 19 55 21 51C23 47 21 46 16 46C9 46 9 37 15 37C20 37 19 33 13 32C4 30 8 20 14 22C21 25 21 22 17 18C13 13 17 9 21 11C24 13 25 12 24 8C23 1 32-1 35 6C37 10 34 13 39 11C46 8 49 15 44 19C40 22 41 25 46 22C54 18 56 28 49 31C41 34 41 38 47 36C53 34 55 43 47 45C39 46 37 47 40 51C43 56 34 60 30 55Z"/>
+      <path d="M30.5 9Q29 36 30.5 55L29 69M22 16L30 26L39 16M14 26L30 38L46 26M16 42L30 49L45 40M25 52L30 55L35 51" stroke-width="1"/>
+     </g>
+    </svg>
+  </div>
+ </footer>
+ <div id="controls" hidden>
+   <button id="back" aria-label="Zurück zum Aufstieg"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L3 10L10 17M3 10H19"/></svg>Zurück zum Aufstieg</button>
+   <span>Ziehen zum Drehen</span>
+   <button id="far" aria-label="Herauszoomen">−</button>
+   <button id="near" aria-label="Heranzoomen">+</button>
+ </div>
+ <div id="progress"></div>
+</main>
+<dialog id="route" aria-labelledby="routeTitle">
+ <div class="menuhead"><h2 id="routeTitle">Der Aufstieg</h2><button id="dismiss" aria-label="Schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="22" height="22"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
+ <nav id="chapters" aria-label="Station wählen"></nav>
+ <details><summary>Über die 3D-Eiche</summary>
+   <p>Die Fahrt folgt einer rund 15 Meter hohen Stieleiche. Die neun Haltepunkte erreichen Sie durch Scrollen, mit den Pfeiltasten oder über dieses Menü. Am orangefarbenen Punkt klappen Sie den Text ein und aus.</p>
+   <p>Mit „Frei drehen“ betrachten Sie den Baum von allen Seiten. Ziehen oder wischen Sie zum Drehen. Zum Zoomen verwenden Sie das Mausrad, zwei Finger oder die Tasten + und −.</p>
+   <p>Die Eiche ist ein digitaler Entwurf. Stamm, Wurzeln, Äste und die Blätter im Vordergrund sind räumlich modelliert. Die äußere Krone nutzt zusätzlich gebogene Flächen mit freigestellten Laubzweigen. Die Landschaft besteht aus zwei Panoramen.</p>
+   <p>3D mit Three.js · Materialien von <a href="https://ambientcg.com/" target="_blank" rel="noopener">ambientCG</a> und <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> · Blatt, Laubzweig und Schnittfläche mit OpenAI-Bildgenerierung.</p>
+   <p><a href="https://github.com/kevin1337pro/Baumpflege-Scollanimation/blob/main/3d/README.md" target="_blank" rel="noopener">Materialien und Lizenzen</a> · <a href="https://kevin1337pro.github.io/Baumpflege-Scollanimation/">Zur ursprünglichen Bildfolge</a></p>
+ </details>
+</dialog>
+<div id="loading" role="status" aria-live="polite">
+ <div class="load-content"><div class="load-label">Berger Baumpflege</div>
+ <div id="loadText">Die Eiche entsteht.</div>
+ <div id="bar"><span id="meter"></span></div>
+ <a id="fallback" hidden href="https://kevin1337pro.github.io/Baumpflege-Scollanimation/">Aufstieg als Bildfolge ansehen ↗</a>
+ <noscript>Für die 3D-Ansicht wird JavaScript benötigt.</noscript>
+ </div>
+</div>
+<script src="eiche.js"></script>
+</body></html>
