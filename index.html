@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111910">
+<title>Berger Baumpflege · Von der Wurzel bis zur Kronenspitze</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Mit Berger vom Wurzelansatz bis zur Spitze einer Eiche">
+ <div id="camera" aria-hidden="true"><img id="oak" alt="" src="bilder/aufstieg.png" draggable="false"></div>
+ <div id="canopy" aria-hidden="true"><img id="sprig" alt="" src="bilder/krone.png" draggable="false"></div>
+ <div id="lookout" aria-hidden="true"><img id="vista" alt="" src="bilder/aussicht.png" draggable="false"></div>
+ <div id="wide" aria-hidden="true"><img id="meadow" alt="" src="bilder/wiese.png" draggable="false"></div>
+ <div class="light"></div><div id="skyShade" aria-hidden="true"></div>
+ <header>
+  <button class="brand" data-jump="0" aria-label="Berger Baumpflege – zurück zum Anfang">
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g transform="rotate(-16 28 28)">
+      <path d="M25 2.8C34 2 38 6 43 9S54 18 53 27S51 41 45 45S33 54 24 52S9 46 6 40S1 27 4.5 18S15 4 25 2.8Z"/>
+      <path d="M24 7C31 5.3 36 10 41 12.8S49 19 48.5 26S47 38 42 41S32 49.8 24 48S13 43 10 38S6.2 26 9 19S17 9 24 7Z"/>
+      <path d="M24 12C30 10 34 14 38.5 16.3S45.3 22 44 29S41 36 36 40S23 45 17 39S11 27 13.4 21.3S18 14 24 12Z"/>
+      <path d="M25 16.5C30 15 33 18.5 36 20.5S41 28 36 33S26 41 20.5 35S16.7 26 18.5 22S22 17.4 25 16.5Z"/>
+      <path d="M26 21.7C29 20.6 36 25 33 29S25.6 34.6 23.2 30.7S22.5 22.8 26 21.7Z"/>
+      <path d="M28 27L37 51" stroke="#ff914a" stroke-width="2.4"/>
+    </g>
+   </svg>
+   <span><b>BERGER</b><span class="kind">BAUMPFLEGE</span></span>
+  </button>
+  <button id="menu" aria-haspopup="dialog" aria-controls="route">Stationen
+   <svg viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M2 5H26M2 16H26"/><circle cx="18" cy="5" r="3" fill="var(--orange)" stroke="none"/><circle cx="8" cy="16" r="3" fill="var(--paper)" stroke="none"/></svg>
+  </button>
+ </header>
+ <article id="intro" class="copy shown">
+   <div class="arrive"><h1>Sie scrollen.<em>Ich klettere.</em></h1>
+   <p>Begleiten Sie mich vom Fuß einer alten Eiche bis zur Spitze ihrer Krone.</p></div>
+ </article>
+ <article id="wurzel" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 01 / 09</div>
+  <h2>Wurzelansatz</h2><p>Hier geht der Stamm in die Wurzeln über. Vor dem Aufstieg schaue ich, ob dieser Bereich frei liegt oder von Erde bedeckt ist.</p></div>
+ </article>
+ <article id="borke" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 02 / 09</div>
+  <h2>Borke</h2><p>Die tiefen Furchen sind typisch für eine alte Eiche. Ich schaue genauer hin, wenn sich große Stücke der Borke lösen.</p></div>
+ </article>
+ <article id="ast" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 03 / 09</div>
+  <h2>Astwunde</h2><p>Hier saß einmal ein Ast. Sehen Sie den Wulst am Rand? Von dort aus wächst neues Holz langsam über die alte Schnittfläche.</p></div>
+ </article>
+ <article id="krone" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 04 / 09</div>
+  <h2>Baumkrone</h2><p>Von unten verdeckt das Laub viele Äste. Hier oben am Seil sehe ich, welche Äste aneinanderreiben und wo Totholz hängt.</p></div>
+ </article>
+ <article id="astgabel" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 05 / 09</div>
+  <h2>Astgabel</h2><p>Hier teilt sich der Ast. Ich schaue mir die Gabel von beiden Seiten an. Manchmal entdecke ich erst von oben einen feinen Riss.</p></div>
+ </article>
+ <article id="feinaeste" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 06 / 09</div>
+  <h2>Feinäste</h2><p>Folgen Sie dem Ast bis zu den feinen Zweigen. Hier schaue ich, wo frische Blätter wachsen und welche Zweige kahl bleiben.</p></div>
+ </article>
+ <article id="eichenblatt" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 07 / 09</div>
+  <h2>Eichenblatt</h2><p>Sehen Sie die runden Bögen am Blattrand? Im Gegenlicht kann ich die feinen Blattadern bis dorthin verfolgen.</p></div>
+ </article>
+ <article id="triebspitze" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 08 / 09</div>
+  <h2>Triebspitze</h2><p>Weiter hinauf geht’s für mich nur mit den Augen. Das helle Grün an der Spitze ist erst in diesem Frühjahr gewachsen.</p></div>
+ </article>
+ <article id="kronendach" class="copy detail" aria-hidden="true">
+  <div class="fold"><div class="folio">Station 09 / 09</div>
+  <h2>Kronendach</h2><p>Von hier oben sehe ich über die Hügel. Wenn ich später am Boden stehe, finde ich diesen einen Trieb im Blätterdach kaum wieder.</p></div>
+ </article>
+ <article id="outro" class="copy" aria-hidden="true">
+  <div class="arrive"><h2 class="heroTitle">Jetzt zu<em>Ihrem Baum.</em></h2>
+  <p>Was ist Ihnen an Ihrem Baum aufgefallen? Schauen wir ihn uns gemeinsam an.</p></div>
+ </article>
+ <svg id="leader" aria-hidden="true" fill="none"><path pathLength="1" stroke="#fcf7e7b5" stroke-width="1.1" d="M0 0H0"/></svg>
+ <button id="pin" aria-expanded="false" aria-label="Informationen einblenden"><span></span></button>
+ <footer>
+  <button id="next"><span class="round"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M10 2V19M3 12L10 19L17 12"/></svg></span><span id="nextText">Aufstieg starten</span></button>
+  <div class="tree"><span>Stieleiche<em lang="la">Quercus robur</em></span>
+    <svg viewBox="0 0 60 68" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <g transform="rotate(32 30 33)">
+      <path d="M30 55C27 61 19 55 21 51C23 47 21 46 16 46C9 46 9 37 15 37C20 37 19 33 13 32C4 30 8 20 14 22C21 25 21 22 17 18C13 13 17 9 21 11C24 13 25 12 24 8C23 1 32-1 35 6C37 10 34 13 39 11C46 8 49 15 44 19C40 22 41 25 46 22C54 18 56 28 49 31C41 34 41 38 47 36C53 34 55 43 47 45C39 46 37 47 40 51C43 56 34 60 30 55Z"/>
+      <path d="M30.5 9Q29 36 30.5 55L29 69M22 16L30 26L39 16M14 26L30 38L46 26M16 42L30 49L45 40M25 52L30 55L35 51" stroke-width="1"/>
+     </g>
+    </svg>
+  </div>
+ </footer>
+ <div id="progress"></div>
+</main>
+<dialog id="route" aria-labelledby="routeTitle">
+ <div class="menuhead"><h2 id="routeTitle">Der Aufstieg</h2><button id="dismiss" aria-label="Schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="22" height="22"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
+ <nav id="chapters" aria-label="Station wählen"></nav>
+ <details><summary>Zur Konzeptskizze</summary>
+ <p>Das orange Seil führt den Blick von den Wurzeln bis zum Baumkletterer. Beim Scrollen nach unten wandert der Bildausschnitt nach oben. Oberhalb des Kletterers folgen wir einem Ast bis zum jüngsten Trieb. Dann öffnet sich der Blick über das Kronendach. An neun Stellen ruht die Kamera. Die Hinweise öffnen sich von selbst und lassen sich am orangefarbenen Punkt auch von Hand schließen und öffnen.</p>
+ <p>Die Skizze nutzt vier KI-generierte Standbilder. Der Kletterer ist eine fiktive Darstellung. Für die spätere 3D-Fahrt soll die Kamera dicht an der Borke entlanggleiten, an der Astwunde leicht um den Stamm schwenken und sich über der Krone von der Eiche lösen. In der Gesamtansicht wäre Platz für die Kontaktaufnahme mit Berger.</p>
+ <details><summary>Bildprompts im Original</summary><p>Erstellt mit der integrierten Bildgenerierung von OpenAI.</p><pre lang="en">01   /   Aufstieg
+
+Use case: photorealistic-natural
+Asset type: very high resolution seamless VERTICAL PANORAMA, 1280 × 3840 px or tallest possible 1:3 portrait format. It will be viewed one horizontal strip at a time moving vertically from the ground to the treetop. One single immersive continuous photograph, edge to edge, no compositing seams, no panels.
+Primary request: A breathtakingly tactile portrait of a massive, old living European English oak (Quercus robur) seen UP CLOSE, from mossy exposed root flares on the forest floor right up the magnificent furrowed trunk and into the spreading canopy overhead, at the edge of a sunlit woodland meadow in southern Germany. A strong vertical composition. This is like a vertical panoramic stitch taken just beside the tree, not a view of the whole tree from far away. The oak's sides, roots and the entire crown spread far beyond the edges of the photograph.
+Framing, from bottom to top:
+Lowest 23% — dramatic ground-level detail, a sculptural buttress root extending diagonally toward the lens and off the bottom right corner, velvety green moss islands, a few fallen russet oak leaves, tiny wood sorrel, a sliver of dark woodland behind on the left. The base occupies all of the lower RIGHT two thirds. Very little ground at bottom. 
+Next 38% — the thick nearly vertical trunk, center at x=62%, fills roughly half of frame width. Powerful deep vertical ridges, exquisitely resolved silver-brown fissured bark scattered with little lichen, a single old healed oval branch scar. The left third is quieter, deep shaded defocused olive green distant trees. 
+Upper 39% — thick gnarled limbs gracefully divide at a high fork reaching out past both edges of frame into thousands of sunlit, individual fresh green oak leaves against glimpses of pale bright sky at the very top. High up in the tree near the upper right fork at 65% across, 20% down the image, a small but clearly discernible professional adult male arborist seen from behind in dark olive work clothes, climbing harness, boots and a bright burnt-orange safety helmet, resting in his ropes looking up into the branches. Small human scale. One fine taut vivid orange professional static climbing rope drops from his harness down vertically just in front of the right side of the trunk to the ground in one long, slim, straight uninterrupted line. This one orange thread through the composition is an important motif.
+Style: real, contemporary fine art nature and outdoor work documentary photography, natural contrast, subtle halation of the brightest highlights, morning side light from high right outlining the bark, realistic patches of warm sunlight and luminous green foliage with deep shaded cool dark greens. Sculptural depth. Calm, earthy, tangible. The tree is the hero. Muted filmic grading, organic detail in shadows. 
+Avoid: distant full tree, symmetrical composition, sunset orange haze, fantastical growth or exaggeration, vines, fantasy, HDR oversaturation, illustration, typography, logos, text, frame, overlays, diagrams or collage.
+
+02   /   Durch die Krone
+
+Use case: photorealistic-natural, continuation of an early summer nature documentary about an English oak. 
+Image 1 is the reference for the style, color, species and location. Create A NEW SHOT that continues the scene ABOVE the climber in image 1. We are now way up inside the illuminated upper branches of that very same oak, so high above the climber we can no longer see him. Absolutely no person, trunk, ropes or ground visible anywhere. 
+Asset: one seamless, very tall narrow vertical scrolling panorama at 1:3 aspect ratio, fill the entire canvas. The shot will be seen in successive horizontal strips, panning smoothly upwards from the bottom. A real, intimate, tactile, high-end editorial nature photograph. Looking diagonally upwards, follow ONE crooked Quercus robur branch grown high in the crown as it gracefully tapers upward from a beautiful fork at its base into fine twigs and finally fresh new growth with backlit lobed English oak leaves at its tip above the canopy.
+In the BOTTOM quarter, just right of center at 65% across, a striking asymmetric Y shaped branch fork of two strong limbs with moss freckles, silver lichen and rugged grey-brown fissured bark catching the sunlight, surrounded by shadowy green leaves, like the upper branches of the reference. No thick trunk. The fork at 84% down the image is in clear focus, close to the camera. The branches exit bottom and sides of frame.
+In the MIDDLE of the frame, the right limb of that fork continues diagonally upwards into a thinner branch, dividing into intricate slender sunlit little twigs and smaller side branches surrounded by clusters of fresh green English oak leaves. The background gently out-of-focus canopy has organic, dark, olive green shadows on the left, especially in the bottom two thirds. Maintain the visual attention on the right half. Bright morning light filtering from upper right.
+In the UPPER third, detailed close-up cluster of fresh brilliant green individual leaves of Quercus robur distinct rounded lobes, one large sculptural backlit green oak leaf with visible beautiful translucent veins turning toward the morning sun in focus in upper right third at 67% across, 26% down. Finally a little luminous yellow-green terminal shoot with young smaller oak leaves, standing clear against the pale blue sky, near 66% across and 9% down. The main subject is well inside the frame. Negative space on the left. Leaves have natural variations and small imperfections.
+Match the original's warm dappled sun, rich restrained organic greens, dimensionality, convincing bark and natural irregular oak leaf shapes. Luminous highlights, held shadows, no HDR. A continuous true-to-life composition, NOT a diagram, no collage, no splits, no repetition, no lettering or graphics, no lens flare, no people.
+
+03   /   Über dem Kronendach
+
+Use case: photorealistic-natural. New camera angle on the same mature English oak in a gently hilly meadow at the sunny edge of German woodland in image 1. This is the climactic widescreen shot of the same quiet cinematic nature documentary. Image 1 references nature, colors, weather and light. We have travelled right up through the crown of the oak and just emerged at its highest point.
+Frame: 16:9 horizontal landscape, 2048 × 1152, realistic shot from canopy height, looking out ACROSS THE TOP of this single sunlit oak at the beautiful distant rolling tree-covered hills and meadows of southern Germany on a clear early summer morning. Strong feeling of height, fresh air and open space. It should be immediately clear that we have risen above the surrounding woodland. The highest crest of our oak's canopy is in the very near foreground, a great lush sculptural dome of very distinct rounded lobed Quercus robur leaves with dappled sun, rising in the bottom RIGHT HALF, from the bottom edge to just above mid height. One unique little hero cluster of lighter green young lobed oak leaves on a sprig standing slightly higher than the rest of the crown slightly right of center at 69% across, 43% down the image. Sharp, well-defined organic oak leaf silhouettes, light glowing through them. They are in focus against the distant slightly soft valley. No trunk. No ground visible beneath this tree. 
+The left half shows layers of shaded dark green forest falling away into the valley, a calm dark green natural backdrop with subtle atmospheric perspective. Across the middle distance a high viewpoint over a patchwork of meadows and undulating forested hills, hazy distant ridges fading into a soft pale morning blue sky extending across the top third of the frame. Soft, thin streaks of clouds. Early sunlight from outside the frame on the far right. Earthy shadows. A sense of overcoming height, a deep breath. Beautiful, warm but realistic natural tones, crisp foreground, medium-format photographic print, editorial, restrained cinematic grading. 
+Avoid: distant whole oak, horizon from the ground, tree trunk, forest floor, conifers as subject, mountain peaks, anything industrial or urban, roads, houses, people, animals, rope, text, watermarks, lens flare, oversaturation, HDR, mystical fantasy, fog banks or glaring sun.
+
+04   /   Totale
+
+Use case: photorealistic-natural
+Asset type: Landscape 16:9 widescreen, high resolution, the last frame of an intimate German nature documentary about an arborist and a single beautiful oak. No words or graphics. 
+Primary request: A quietly spectacular, perfectly believable old English oak (Quercus robur), a large healthy mature tree with one massive silver-brown fissured trunk and fantastically spreading horizontal boughs under a broad, asymmetrical, irregular domed crown of fresh green leaves. Show the WHOLE oak from very tip to roots, a majestic recognizable oak silhouette in a small wild meadow at the edge of a deciduous wood in the gently rolling foothills of southern Germany in early summer. One tree alone as the focal point. Irregular branching, patches of light through foliage, tiny twigs, small lush tufts of grass at the root flare, subtle shadows. A single barely-visible thin strand of bright orange arborist rope hanging right next to the trunk from the lowest fork. 
+Composition: horizontal wide shot from across the clearing at eye level, a few soft grasses at bottom. Tree centered on the RIGHT at x=65%, occupies around 60% of the image width and 80% of the height, its beautifully sculpted canopy entirely in frame with breathing space above and to the right. Calm, darker left third, shadowed edge of the distant woods receding and softly out of focus on the far left, so there is negative space. Quiet meadow. A little pale blue early morning sky with a few pale soft clouds. 
+Style: high-end photographic print from a contemporary outdoor editorial, medium format film, real European rural landscape. Early sun shines through the upper right boughs from the right, drawing a rim of warm light across the meadow and dappled sunlit leaves of the oak against deep forest greens. Muted filmic grading, rich warm light on fresh green leaves, cool deep dark greens under canopy, luminous and simple, natural soft haze in distance only. Convincing fine detail. 
+Avoid: illustration, glossy unreal CGI, sunset, fog, oversaturated yellow or neon, exaggerated rays, fantasy, park lawn, paths, buildings, cars, mountains, typography, borders, logos, text, artificial overlays.
+</pre></details>
+ </details>
+</dialog>
+<script src="kronenfahrt.js"></script>
+
+</body></html>
