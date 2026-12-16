@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="description" content="Neun Leistungen von Baumpflege Berger in Bottrop Kirchhellen. Entdecken Sie die Angebote beim Aufstieg vom Wurzelansatz bis zum Kronendach einer dreidimensionalen Eiche.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/webp" href="assets/berger.webp">
+<meta name="theme-color" content="#111910">
+<title>Baumpflege Berger · Neun Leistungen an der 3D-Eiche | Philipp Berger, Bottrop Kirchhellen</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Mit Philipp Berger vom Wurzelansatz bis zur Spitze einer Eiche">
+ <canvas id="oakCanvas" role="img" aria-label="Dreidimensionale Stieleiche mit Wurzelanläufen, Astgabeln und belaubter Krone"></canvas>
+ <div class="light"></div><div id="skyShade" aria-hidden="true"></div>
+ <header>
+  <button class="brand" data-jump="0" aria-label="Baumpflege Berger – zurück zum Anfang">
+   <img src="assets/berger.webp" alt="Baumpflege Berger – Baum- &amp; Gartenpflege" width="1024" height="1024" fetchpriority="high">
+  </button>
+  <button id="orbit" aria-pressed="false" aria-label="Eiche frei drehen" title="Eiche frei drehen">
+   <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <path d="M4.6 8.6 14 3.2l9.4 5.4v10.8L14 24.8l-9.4-5.4ZM4.6 8.6 14 14l9.4-5.4M14 14v10.8"/><path stroke="var(--orange)" d="m9.3 6 9.4 5.4"/>
+   </svg>
+   <span>Frei drehen</span>
+  </button>
+  <button id="menu" aria-haspopup="dialog" aria-controls="route">Stationen
+   <svg viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M2 5H26M2 16H26"/><circle cx="18" cy="5" r="3" fill="var(--orange)" stroke="none"/><circle cx="8" cy="16" r="3" fill="var(--paper)" stroke="none"/></svg>
+  </button>
+ </header>
+ <article id="intro" class="copy shown">
+   <div class="arrive">
+    <div class="folio">Philipp Berger</div>
+    <h1>Baum- &amp; <em>Gartenpflege</em></h1>
+    <p>Wir bieten umfassende Landschaftspflegeleistungen in Bottrop&nbsp;Kirchhellen und Umgebung an.</p>
+   </div>
+ </article>
+ <article id="wurzel" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 01 / 09</div>
+   <h2>Wurzelansatz</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/#comp-mfwrpzof:~:text=Wurzelentfernung" target="_blank" rel="noopener" aria-label="Wurzelentfernung bei Baumpflege Berger ansehen (neuer Tab)"><span>Wurzelentfernung</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">mit der Wurzelfräse oder Bagger</span></p>
+  </div>
+ </article>
+ <article id="borke" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 02 / 09</div>
+   <h2>Borke</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/#comp-mfwrpzof:~:text=Baumbeurteilung" target="_blank" rel="noopener" aria-label="Baumbeurteilung bei Baumpflege Berger ansehen (neuer Tab)"><span>Baumbeurteilung</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">Einschätzung des Baumzustands durch Fachpersonal</span></p>
+  </div>
+ </article>
+ <article id="ast" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 03 / 09</div>
+   <h2>Astwunde</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/leistungen#comp-mh9061bg__item-ke6pony1:~:text=nach%20ZTV%20Baumpflege" target="_blank" rel="noopener" aria-label="Baumpflege bei Baumpflege Berger ansehen (neuer Tab)"><span>Baumpflege</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">nach ZTV Baumpflege</span></p>
+  </div>
+ </article>
+ <article id="krone" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 04 / 09</div>
+   <h2>Baumkrone</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/leistungen#comp-mh9061881:~:text=Kronenschnitt" target="_blank" rel="noopener" aria-label="Kronenschnitt bei Baumpflege Berger ansehen (neuer Tab)"><span>Kronenschnitt</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">mit Seilklettertechnik oder Hubsteiger</span></p>
+  </div>
+ </article>
+ <article id="astgabel" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 05 / 09</div>
+   <h2>Astgabel</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/leistungen#comp-mh90jqsz__item-ke6pony1:~:text=abtragen%20und%20kontrolliert%20ablassen%20%28riggen%29" target="_blank" rel="noopener" aria-label="Seilklettertechnik bei Baumpflege Berger ansehen (neuer Tab)"><span>Seilklettertechnik</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">abtragen und kontrolliert ablassen (riggen)</span></p>
+  </div>
+ </article>
+ <article id="feinaeste" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 06 / 09</div>
+   <h2>Feinäste</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/#comp-mfwrpzof:~:text=Obstbaumpflege" target="_blank" rel="noopener" aria-label="Obstbaumpflege bei Baumpflege Berger ansehen (neuer Tab)"><span>Obstbaumpflege</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">Pflege- und Erziehungsschnitt an Obstgehölz</span></p>
+  </div>
+ </article>
+ <article id="eichenblatt" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 07 / 09</div>
+   <h2>Eichenblatt</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/leistungen#comp-mh9061881:~:text=fachgerecht%20und%20standortgerecht" target="_blank" rel="noopener" aria-label="Pflanzarbeiten bei Baumpflege Berger ansehen (neuer Tab)"><span>Pflanzarbeiten</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">fachgerecht und standortgerecht</span></p>
+  </div>
+ </article>
+ <article id="triebspitze" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 08 / 09</div>
+   <h2>Triebspitze</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/#comp-mfwrpzof:~:text=Heckenschnitt%20%26%20Strauchschnitt" target="_blank" rel="noopener" aria-label="Heckenschnitt &amp; Strauchschnitt bei Baumpflege Berger ansehen (neuer Tab)"><span>Heckenschnitt &amp; Strauchschnitt</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">präziser Formschnitt oder Rückschnitt</span></p>
+  </div>
+ </article>
+ <article id="kronendach" class="copy detail" aria-hidden="true" inert>
+  <div class="fold">
+   <div class="folio">Station 09 / 09</div>
+   <h2>Kronendach</h2>
+   <p><a class="service" href="https://www.baumpflege-berger.de/leistungen#comp-mh9061bg__item-ke6pond6:~:text=gro%C3%9Fe%20B%C3%A4ume%20und%20komplexe%20F%C3%A4llungen" target="_blank" rel="noopener" aria-label="Baumfällungen bei Baumpflege Berger ansehen (neuer Tab)"><span>Baumfällungen</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <span class="excerpt">große Bäume und komplexe Fällungen</span></p>
+  </div>
+ </article>
+ <article id="outro" class="copy" aria-hidden="true">
+  <div class="arrive">
+   <h2 class="heroTitle">Baumpflege <em>Berger</em></h2>
+   <p>Ihr Experte für Baumpflege und Landschaftsbau</p>
+   <a class="contact" href="https://www.baumpflege-berger.de/#SITE_FOOTER" target="_blank" rel="noopener">Anfrage stellen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+  </div>
+ </article>
+ <svg id="leader" aria-hidden="true" fill="none"><path pathLength="1" stroke="#fcf7e7b5" stroke-width="1.1" d="M0 0H0"/></svg>
+ <button id="pin" aria-expanded="false" aria-label="Informationen einblenden"><span></span></button>
+ <footer>
+  <button id="next"><span class="round"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M10 2V19M3 12L10 19L17 12"/></svg></span><span id="nextText">Aufstieg starten</span></button>
+  <div class="tree"><span>Stieleiche<em lang="la">Quercus robur</em></span>
+    <svg viewBox="0 0 60 68" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <g transform="rotate(32 30 33)">
+      <path d="M30 55C27 61 19 55 21 51C23 47 21 46 16 46C9 46 9 37 15 37C20 37 19 33 13 32C4 30 8 20 14 22C21 25 21 22 17 18C13 13 17 9 21 11C24 13 25 12 24 8C23 1 32-1 35 6C37 10 34 13 39 11C46 8 49 15 44 19C40 22 41 25 46 22C54 18 56 28 49 31C41 34 41 38 47 36C53 34 55 43 47 45C39 46 37 47 40 51C43 56 34 60 30 55Z"/>
+      <path d="M30.5 9Q29 36 30.5 55L29 69M22 16L30 26L39 16M14 26L30 38L46 26M16 42L30 49L45 40M25 52L30 55L35 51" stroke-width="1"/>
+     </g>
+    </svg>
+  </div>
+ </footer>
+ <div id="controls" hidden>
+   <button id="back" aria-label="Zurück zum Aufstieg"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L3 10L10 17M3 10H19"/></svg>Zurück zum Aufstieg</button>
+   <span>Ziehen zum Drehen</span>
+   <button id="far" aria-label="Herauszoomen">−</button>
+   <button id="near" aria-label="Heranzoomen">+</button>
+ </div>
+ <div id="progress"></div>
+</main>
+<dialog id="route" aria-labelledby="routeTitle">
+ <div class="menuhead"><h2 id="routeTitle">Leistungen am Baum</h2><button id="dismiss" aria-label="Schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="22" height="22"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
+ <nav id="chapters" aria-label="Station wählen"></nav>
+ <details><summary>Über die 3D-Eiche</summary>
+   <p>Die Fahrt folgt einer rund 15 Meter hohen Stieleiche vom Wurzelansatz bis zur Triebspitze. Die neun Haltepunkte erreichen Sie durch Scrollen, mit den Pfeiltasten oder über dieses Menü. Am goldenen Punkt klappen Sie den Text ein und aus. Die Leistungsnamen führen zu den Originaltexten von Baumpflege Berger.</p>
+   <p>Mit „Frei drehen“ betrachten Sie den Baum von allen Seiten. Ziehen oder wischen Sie zum Drehen. Zum Zoomen verwenden Sie das Mausrad, zwei Finger oder die Tasten + und −.</p>
+   <p>Die Eiche ist ein digitaler Entwurf. Stamm, Wurzeln, Äste und die Blätter im Vordergrund sind räumlich modelliert. Die äußere Krone nutzt zusätzlich gebogene Flächen mit freigestellten Laubzweigen. Die Landschaft besteht aus zwei Panoramen.</p>
+   <p>Das Logo, die Leistungsnamen und die kurzen Originalauszüge an allen neun Stationen stammen von <a href="https://www.baumpflege-berger.de/" target="_blank" rel="noopener">Baumpflege Berger</a> in Bottrop Kirchhellen. <a href="https://www.baumpflege-berger.de/leistungen" target="_blank" rel="noopener">Alle Leistungen ansehen</a></p>
+   <p>3D mit Three.js · Materialien von <a href="https://ambientcg.com/" target="_blank" rel="noopener">ambientCG</a> und <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> · Blatt, Laubzweig und Schnittfläche mit OpenAI-Bildgenerierung.</p>
+   <p><a href="https://github.com/kevin1337pro/Baumpflege-Scollanimation/blob/main/leistungen/README.md" target="_blank" rel="noopener">Materialien und Lizenzen</a> · <a href="https://kevin1337pro.github.io/Baumpflege-Scollanimation/">Zur ursprünglichen Bildfolge</a></p>
+ </details>
+</dialog>
+<div id="loading" role="status" aria-live="polite">
+ <div class="load-content"><div class="load-label">Baumpflege Berger</div>
+ <div id="loadText">Die Eiche wird geladen.</div>
+ <div id="bar"><span id="meter"></span></div>
+ <a id="fallback" hidden href="https://kevin1337pro.github.io/Baumpflege-Scollanimation/">Aufstieg als Bildfolge ansehen ↗</a>
+ <noscript>Für die 3D-Ansicht wird JavaScript benötigt.</noscript>
+ </div>
+</div>
+<script src="eiche.js"></script>
+</body></html>
