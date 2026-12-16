@@ -2,7 +2,7 @@
 
 [Im Browser aufsteigen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/11-stationen/) · [HD-Fassung mit Baumwissen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/3d-hd/) · [Ursprüngliche Bildfolge](https://kevin1337pro.github.io/Baumpflege-Scollanimation/)
 
-Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Scrollen oder Wischen bewegt die Kamera. Am goldenen Punkt lässt sich der Hinweis ein- und ausklappen. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
+Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Scrollen oder Wischen bewegt die Kamera. Am goldenen Punkt lässt sich die Überschrift ein- und ausblenden. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
 
 **Frei drehen** öffnet die Gesamtansicht. Mit der Maus oder einem Finger lässt sich die Eiche drehen. Mausrad, zwei Finger oder die Schaltflächen + und − verändern die Entfernung. **Esc** führt zum Aufstieg zurück.
 
@@ -10,7 +10,7 @@ Die 3D-Ansicht braucht WebGL 2. Die Webversion lädt zuerst kleine Texturen für
 
 ## Elf Stationen, elf Leistungen
 
-Pro Station öffnet sich ein vollständiger Leistungstext. Ein Klick auf den goldenen Leistungsnamen führt zur Firmenwebsite. Die Eiche veranschaulicht das gesamte Angebot. Das Blütenbeet steht für die Friedhofsgärtnerei, die Feinäste und die Triebspitze für Schnittarbeiten an anderen Gehölzen. Zwischen Borke und Astgabel führt die Kamera an der Astwunde und dem Ansatz der Krone vorbei.
+An jedem Halt steht der Name einer Leistung als Überschrift. Ein Klick darauf öffnet den zugehörigen Eintrag auf der Firmenwebsite. Im Stationsmenü stehen dieselben Leistungsnamen. Die Eiche veranschaulicht das gesamte Angebot. Das Blütenbeet steht für die Friedhofsgärtnerei, die Feinäste und die Triebspitze für Schnittarbeiten an anderen Gehölzen. Zwischen Borke und Astgabel führt die Kamera an der Astwunde und dem Ansatz der Krone vorbei.
 
 | Nr. | Station | Leistung |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Die elf Modellteile umfassen Stamm, Wurzeln, Kronengerüst, Äste, junge Triebe,
 
 ## Logo und Texte
 
-Das [Originalzeichen](https://static.wixstatic.com/media/f0853b_4fa1d8f7e8914383b02604ed0ed22ccf~mv2.png) stammt von [Baumpflege Berger in Bottrop Kirchhellen](https://www.baumpflege-berger.de/). Für die Webansicht wird das Logo platzsparend als WebP ausgeliefert. Die Start- und Schlussansicht verwenden den Wortlaut der Firmenwebsite. Die elf Leistungsnamen und Beschreibungen entsprechen der [Leistungsliste auf der Startseite](https://www.baumpflege-berger.de/#comp-mfwrpzof). Die Bezeichnungen und die Zuordnung zu den einzelnen Kamerapositionen wurden für die Animation gewählt. Die CC0-Angaben für die Materialien beziehen sich ausschließlich auf die jeweiligen Texturen.
+Das [Originalzeichen](https://static.wixstatic.com/media/f0853b_4fa1d8f7e8914383b02604ed0ed22ccf~mv2.png) stammt von [Baumpflege Berger in Bottrop Kirchhellen](https://www.baumpflege-berger.de/). Für die Webansicht wird das Logo platzsparend als WebP ausgeliefert. Die Start- und Schlussansicht verwenden den Wortlaut der Firmenwebsite. Die elf Leistungsnamen entsprechen der [Leistungsliste auf der Startseite](https://www.baumpflege-berger.de/#comp-mfwrpzof). Die Bezeichnungen und die Zuordnung zu den einzelnen Kamerapositionen wurden für die Animation gewählt. Die CC0-Angaben für die Materialien beziehen sich ausschließlich auf die jeweiligen Texturen.
 
 ## Entwicklung
 

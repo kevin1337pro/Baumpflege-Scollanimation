@@ -6,7 +6,7 @@ const id=s=>document.getElementById(s);
 const stage=id('stage'),canvas=id('oakCanvas'),route=id('route'),pin=id('pin'),lead=id('leader'),next=id('next'),orbit=id('orbit');
 const frames=Array.from(document.querySelectorAll('article.copy')),end=frames.length-1;
 const names=frames.map((frame,i)=>i===0?'Einstieg':i===end?'Die ganze Eiche':frame.querySelector('h2').textContent);
-const labels=["Rundgang starten", "Zu den Grashalmen", "Zum Blütenbeet", "Zum Erdreich", "Zum Wurzelansatz", "Zur Borke", "Zur Astgabel", "Zu den Feinästen", "Zum Eichenblatt", "Zur Triebspitze", "Zum Kronendach", "Die ganze Eiche", "Zum Anfang"];
+const nextLabel=i=>i===0?'Rundgang starten':i===end?'Zum Anfang':i===end-1?'Die ganze Eiche':'Nächste Station';
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(a,b,x)=>Math.min(b,Math.max(a,x));
 const ease=t=>t*t*(3-2*t);
@@ -16,12 +16,6 @@ const cards=names.map((name,i)=>{
   const box=document.createElement('div'),crop=new Image(),label=document.createElement('span'),count=document.createElement('i');
   crop.alt='';crop.src=thumbs[i];
   box.append(crop);label.textContent=name;
-  const service=frames[i].querySelector('.service span');
-  if(service){
-    const detail=document.createElement('small');
-    detail.textContent=service.textContent;
-    label.append(detail);
-  }
   count.textContent=i===0?'↓':(i===end?'↗':String(i).padStart(2,'0'));
   button.append(box,label,count);id('chapters').append(button);return button;
 });
@@ -46,11 +40,8 @@ function present(i,refresh=false){
   pin.setAttribute('aria-controls',frames[i].id);
   const {x,y}=projection;
   pin.style.left=x+'px';pin.style.top=y+'px';
-  const heading=frames[i].querySelector('h2'),box=heading.getBoundingClientRect();
-  const range=new Range();
-  range.selectNodeContents(heading);
-  const r=range.getBoundingClientRect();
-  const startX=Math.round(r.right+Math.min(32,.017*W)),startY=box.top+.40*box.height;
+  const r=frames[i].querySelector('.service').getBoundingClientRect();
+  const startX=Math.round(r.right+Math.min(32,.017*W)),startY=r.top+.45*r.height;
   const last=x-26,run=Math.min(Math.max(0,last-startX)*.53,Math.abs(y-startY));
   lead.querySelector('path').setAttribute('d',last>startX+15?'M'+last+' '+y+' L'+(last-run)+' '+startY+' H'+startX:'M0 0H0');
 }
@@ -70,7 +61,7 @@ function paint(refresh=false){
  id('progress').style.transform='scaleX('+pos/end+')';
  if(rounded!==near){
    rounded=near;
-   id('nextText').textContent=labels[near];
+   id('nextText').textContent=nextLabel(near);
    next.classList.toggle('restart',near===end);
    cards.forEach((link,j)=>j===near?link.setAttribute('aria-current','step'):link.removeAttribute('aria-current'));
  }
@@ -107,6 +98,22 @@ function onScroll(){
  }
  schedule();
 }
+// Fit complete German service names without breaking compound words.
+const headings=frames.slice(1,-1).map(frame=>frame.querySelector('h2'));
+function sizeHeadings(){
+ for(const title of headings)title.style.removeProperty('font-size');
+ // Measure only on layout changes. A second pass covers optical sizing of the serif.
+ for(let pass=0;pass<2;pass++){
+   const smaller=[];
+   for(const title of headings){
+     const space=title.clientWidth-3;
+     const width=title.firstElementChild.getBoundingClientRect().width;
+     if(width>space && space>0)smaller.push([title,parseFloat(getComputedStyle(title).fontSize)*space/width*.985]);
+   }
+   if(!smaller.length)break;
+   for(const [title,size] of smaller)title.style.fontSize=size+'px';
+ }
+}
 function layout(){
  const w=stage.clientWidth,h=stage.clientHeight;
  const changed=W>0;
@@ -115,6 +122,7 @@ function layout(){
  step=(document.documentElement.scrollHeight-innerHeight)/end;
  if(changed)window.scrollTo(0,goal*step);
  else goal=pos=clamp(0,end,window.scrollY/step);
+ sizeHeadings();
  view.size(w,h);
  paint(true);
 }
