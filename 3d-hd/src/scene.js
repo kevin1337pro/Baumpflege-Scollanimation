@@ -1,0 +1,320 @@
+import * as T from 'three';
+import { makeOak } from './oak.js';
+import { undergrowth } from './undergrowth.js';
+
+const vec=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),rad=Math.PI/180;
+const smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
+const mix=T.MathUtils.lerp,clamp=T.MathUtils.clamp;
+const files={bark:'bark.jpg',normal:'bark-n.jpg',leaf:'leaf.webp',twig:'twig.webp',scar:'scar.jpg',moss:'moss.jpg',mossN:'moss-n.jpg',earth:'earth.jpg',earthN:'earth-n.jpg',meadow:'meadow.jpg',summit:'summit.jpg'};
+const file=name=>(window.OAK_ASSETS||{})[name]||'assets/'+name;
+const stops=[
+ // Camera position, focal point on the model, vertical FOV, depth of field.
+ [[-1.6,.64,5.02],[-.12,.73,1.08],52,2],
+ [[-1.03,.86,3.20],[-.31,.53,1.71],48,2.75],
+ [[-.65,2.16,2.24],[-.188,2.20,.84],46,3.2],
+ [[.49,3.498,2.149],[.143,3.459,.884],47,2.3],
+ [[1.16,4.81,3.8],[.54,6.17,1.05],61,2.38],
+ [[1.13,8.14,3.62],[.683,8.25,1.965],51,3.1],
+ [[.031,12.63,4.37],[.57,12.953,3.15],54,3.36],
+ [[.897,14.18,3.914],[.68,14.27,3.47],43,4.4],
+ [[.542,14.818,3.991],[.71,14.928,3.494],47,4],
+ [[.75,15.82,7.79],[.634,14.815,3.54],55,1.85],
+ [[4.8,4.05,24.4],[.10,7.54,.12],47,2.75]
+];
+function rope(){
+ const g=new T.Group();
+ const cord=new T.CatmullRomCurve3([
+    vec(2.94,.035,3.13),vec(2.46,.043,2.85),vec(1.71,.095,2.22),vec(1.59,.48,1.61),
+    vec(1.592,2.84,1.48),vec(1.51,5.08,1.49),vec(1.38,7.07,1.441),vec(1.385,7.34,1.26),
+    vec(1.4,7.41,.99),vec(1.416,7.32,.82),vec(1.46,7.11,.69),vec(1.56,6.2,.711),vec(1.81,3.31,.73),vec(1.89,.063,.76),vec(2.31,.01,.58)
+ ]);
+ const mat=new T.MeshStandardMaterial({color:0xf8781a,emissive:0x8e3505,emissiveIntensity:.31,roughness:.89});
+ mat.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec2 cordUV;\n'+shader.vertexShader.replace('#include <project_vertex>','cordUV=uv;\n#include <project_vertex>');
+   shader.fragmentShader='varying vec2 cordUV;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     float stripe=sin(4071.*cordUV.x-12.56637*cordUV.y);
+     float plait=sin(3021.*cordUV.x+18.8495*cordUV.y);
+     outgoingLight*=.86+(.22*plait-.41*smoothstep(.35,.8,stripe))*(1.-smoothstep(.00045,.0022,fwidth(cordUV.x)));
+     #include <opaque_fragment>`);
+ };
+ const strand=new T.TubeGeometry(cord,280,.014,12,false);
+ let line=new T.Mesh(strand,mat);line.castShadow=true;g.add(line);
+
+ g.userData.radius=distance=>{
+   const w=smooth(6,23,distance);
+   if(w===g.userData.prev)return;
+   g.userData.prev=w;
+   const {position,normal}=strand.attributes;
+   const base=g.userData.base??=position.array.slice();
+   for(let i=0;i<base.length;i++)position.array[i]=base[i]+normal.array[i]*w*.012;
+   position.needsUpdate=true;
+ };
+ return g;
+}
+function makeSky(t){
+ const mat=new T.ShaderMaterial({
+  uniforms:{clearing:{value:t.meadow},summit:{value:t.summit},level:{value:0}},
+  vertexShader:`varying vec3 ray;
+    void main(){ray=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*ray,1.);gl_Position=p.xyww;}`,
+  fragmentShader:`varying vec3 ray;
+    uniform sampler2D clearing, summit;
+    uniform float level;
+    void main(){
+      vec3 n=normalize(ray);float u=atan(n.x,-n.z)/6.2831853;
+      float v=asin(n.y)/3.141593;
+      vec3 a=texture2D(clearing,vec2(.302+u,.476+v*.87)).rgb;
+      vec3 b=texture2D(summit,vec2(.532+u,.511+v*.46)).rgb;
+      vec3 col=mix(a,b,level);
+      col=col*vec3(1.14,1.04,.86)+vec3(.024,.022,.014);
+      gl_FragColor=vec4(col,1.);
+      #include <colorspace_fragment>
+    }`,
+  side:T.BackSide,depthWrite:false,depthTest:true,fog:false
+ });
+ const sky=new T.Mesh(new T.SphereGeometry(80,48,32),mat);
+ sky.frustumCulled=false;sky.renderOrder=30;return sky;
+}
+function optics(renderer,scene,camera,low){
+ const makeBuffer=()=>new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
+ const rt=makeBuffer(),travel=makeBuffer();
+ const opt=new T.ShaderMaterial({
+   uniforms:{picture:{value:rt.texture},depth:{value:rt.depthTexture},zPlanes:{value:new T.Vector2(camera.near,camera.far)},focus:{value:2},radius:{value:3},resolution:{value:new T.Vector2(1,1)}},
+   vertexShader:'varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}',
+   fragmentShader:`
+    varying vec2 coord;
+    uniform sampler2D picture,depth;
+    uniform vec2 zPlanes,resolution;
+    uniform float focus,radius;
+    float zAt(vec2 uv){float z=texture2D(depth,uv).r;return zPlanes.x*zPlanes.y/(zPlanes.y-z*(zPlanes.y-zPlanes.x));}
+    void main(){
+     float z=zAt(coord);
+     float blur=clamp(abs(1.-focus/z)-.068,0.,1.);
+     float aperture=blur*radius*min(1.66,resolution.y/720.);
+     vec3 outc=texture2D(picture,coord).rgb;
+     if(aperture<.65){
+       // A light reconstruction filter for sub-pixel moss tips and leaf edges.
+       vec2 pixel=.57/resolution;
+       vec3 mean=.25*(texture2D(picture,coord+pixel).rgb+texture2D(picture,coord-pixel).rgb
+          +texture2D(picture,coord+vec2(pixel.x,-pixel.y)).rgb+texture2D(picture,coord+vec2(-pixel.x,pixel.y)).rgb);
+       float scatter=length(mean-outc);
+       outc=mix(outc,mean,.11+.43*smoothstep(.058,.23,scatter));
+     }
+     if(aperture>.30){
+      float total=1.;vec2 duv=vec2(0.,1.);
+      for(int i=0;i<${low?'7':'14'};i++){
+        duv=mat2(-.73737,.67549,-.67549,-.73737)*duv;
+        vec2 p=coord+duv*sqrt((float(i)+1.)/${low?'7.':'14.'})*aperture/resolution;
+        vec3 c=texture2D(picture,p).rgb;
+        float w=clamp(zAt(p)/min(focus*2.,z),.04,1.);
+        outc+=w*c;total+=w;
+      }
+      outc/=total;
+     }
+     outc=pow(outc,vec3(.99,1.,1.035));
+     float lum=dot(outc,vec3(.22,.70,.08));
+     outc=mix(vec3(lum),outc,1.028);
+     outc=max(vec3(.001),outc*1.10-vec3(.006,.004,.004));
+     outc*=1.-.24*dot(coord-.5,coord-.5);
+     gl_FragColor=vec4(outc,1.);
+     #include <colorspace_fragment>
+    }`,
+    depthTest:false,depthWrite:false
+ });
+ const lens=new T.Scene(),screen=new T.OrthographicCamera(-1,1,1,-1,0,1);
+ lens.add(new T.Mesh(new T.PlaneGeometry(2,2),opt));
+ return {size(w,h){
+   rt.setSize(w,h);
+   const ratio=Math.min(1,Math.sqrt((low?470000:1100000)/(w*h)));
+   travel.setSize(Math.round(w*ratio),Math.round(h*ratio));
+ },draw(f,r,moving){
+   const buffer=moving&&travel.width<rt.width?travel:rt;
+   opt.uniforms.resolution.value.set(buffer.width,buffer.height);
+   opt.uniforms.picture.value=buffer.texture;
+   opt.uniforms.depth.value=buffer.depthTexture;
+   opt.uniforms.focus.value=f;opt.uniforms.radius.value=r;
+   renderer.setRenderTarget(buffer);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(lens,screen);
+ }};
+}
+function wood(map,t){
+ const textured=map==='bark', moss=map==='moss', foliage=map==='leaf'||map==='twig';
+ let m;
+ if(foliage){
+   m=new T.MeshLambertMaterial({map:t[map],vertexColors:true,side:T.DoubleSide,alphaTest:.425,shadowSide:T.DoubleSide});
+   m.onBeforeCompile=shader=>{
+     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+       float veinLight=max(0.,dot(normal,normalize(vec3(.5,.8,.2))));
+       vec3 sky=normalize(mat3(viewMatrix)*vec3(.69,.7,.25));
+       float back=smoothstep(.12,1.,abs(dot(normal,sky)));
+       outgoingLight+=diffuseColor.rgb*vec3(.41,.44,.21)*(.68-.21*veinLight+.6*back);
+       #include <opaque_fragment>`);
+   };
+ }else if(!map){
+   m=new T.MeshStandardMaterial({color:0x9b622f,vertexColors:true,roughness:.92});
+ }else{
+   const detail=moss?.61:1.06;
+   m=new T.MeshStandardMaterial({
+     map:t[map],normalMap:textured?t.normal:moss?t.mossN:null,
+     normalScale:new T.Vector2(detail,detail),roughness:moss?.925:.96,vertexColors:true,
+     side:moss?T.DoubleSide:T.FrontSide
+   });
+ }
+ if(textured||moss||map==='scar'){
+   m.customProgramCacheKey=()=>map;
+   m.onBeforeCompile=shader=>{
+     shader.uniforms.growth={value:t.moss};
+     shader.vertexShader='varying vec3 surfaceP; varying float colonized; attribute float patina;\n'+shader.vertexShader.replace('#include <project_vertex>','surfaceP=position;colonized='+(map==='scar'?'-1.0':'patina')+';\n#include <project_vertex>');
+     shader.fragmentShader='uniform sampler2D growth; varying vec3 surfaceP; varying float colonized;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+       vec3 pt=surfaceP;
+       vec2 q=vec2(pt.x-1.11*pt.y,pt.z-.59*pt.y);
+       vec3 sunDirection=normalize(mat3(viewMatrix)*vec3(.78,.57,.45));
+       vec3 sunV=normalize(mat3(viewMatrix)*vec3(-.72,.47,.21));
+       float sunFace=max(0.,dot(normal,sunDirection));
+       float sideFill=max(0.,dot(normal,sunV));
+       float flicker=sin(q.x*4.+sin(q.y*13.))+sin(q.y*5.2+sin(q.x*7.7))*.8+.57*sin(31.*q.x+21.*q.y)+.3*cos(45.*q.y-14.*q.x);
+       float sunfleck=smoothstep(.44,1.63,flicker)*(.95-.58*smoothstep(3.,11.,pt.y));
+       float contact=.38+.62*smoothstep(-.04,.28,pt.y);
+       outgoingLight*=contact*(.91+.30*sunFace+.15*sideFill);
+       outgoingLight+=contact*diffuseColor.rgb*vec3(1.,.86,.55)*sunfleck*(.24+sunFace)*1.58;
+       ${textured?`
+         // A thinner film colonizes the fissures beyond the geometry of the mound.
+         vec2 patchCoord=vMapUv*2.46;
+         vec3 mossTint=texture2D(growth,patchCoord).rgb;
+         float green=mossTint.g;
+         float spread=smoothstep(-.225,.25,colonized+.72*(green-.16)-.48*(diffuseColor.g-.15));
+         float base=.86+sunFace*.52+(.45+sunFace)*sunfleck;
+         outgoingLight=mix(outgoingLight,contact*base*mossTint*vec3(.82,.71,.50),spread*.91);
+         // Lichen colonies break up repeated bark in the transition zone.
+         float fleck=texture2D(growth,vMapUv*1.054+.58).g;
+         float patina=smoothstep(.35,.47,fleck+.22*green+.08*sin(dot(pt,vec3(11.9,6.3,9.1))));
+         float mask=patina*smoothstep(-.45,-.08,colonized)*(1.-spread);
+         outgoingLight=mix(outgoingLight,vec3(.28,.31,.205)*(.24+.54*base+sunFace*.23),mask*.7);
+       
+       `:moss?`
+         // Soft, diffuse tips catch skylight, the cushion stays dark at the stem.
+         float fuzz=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.1);
+         outgoingLight+=contact*diffuseColor.rgb*(vec3(.28,.29,.12)+vec3(.25,.23,.09)*fuzz);
+         outgoingLight*=vec3(1.09,.92,.79);
+         outgoingLight+=vec3(.009,.013,.002)*contact;
+       `:''}
+       #include <opaque_fragment>`);
+   };
+ }
+ return m;
+}
+export async function makeView(canvas,report){
+ const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
+ renderer.shadowMap.needsUpdate=true;
+ const scene=new T.Scene(), camera=new T.PerspectiveCamera(54,1,.009,122),mobile=matchMedia('(pointer:coarse)').matches;
+ const render=optics(renderer,scene,camera,mobile);
+ const load=new T.TextureLoader(),t={};
+ let done=0;
+ await Promise.all(Object.entries(files).map(async([k,f])=>{
+    let img=await load.loadAsync(file(f));
+    // Keep the high-frequency bark relief, but limit GPU texture memory on phones.
+    if(mobile){
+      const size=({bark:2048,normal:1536,moss:1536,mossN:1024,earth:1024,meadow:2048,summit:2048,twig:768,leaf:1024})[k];
+      const image=img.image;
+      if(size && image.width>size){
+        const tmp=document.createElement('canvas');
+        tmp.width=size; tmp.height=Math.round(size*image.height/image.width);
+        const context=tmp.getContext('2d');
+        if(context){
+          context.imageSmoothingQuality='high';
+          context.drawImage(image,0,0,tmp.width,tmp.height);
+          img.image=tmp;
+        }
+      }
+    }
+    img.colorSpace=['normal','earthN','mossN'].includes(k)?T.NoColorSpace:T.SRGBColorSpace;
+    if(!['leaf','twig'].includes(k))img.wrapS=img.wrapT=T.RepeatWrapping;
+    if(['meadow','summit'].includes(k))img.wrapT=T.ClampToEdgeWrapping;
+    img.anisotropy=['leaf','twig','meadow','summit'].includes(k)?1:4;
+    t[k]=img;report(++done/Object.keys(files).length*.78);
+ }));
+ const tree=makeOak();report(.87);
+ let mats={};for(const mesh of tree.children){
+    let key=mesh.userData.map;
+    mesh.material=mats[key]??=wood(key,t);
+ }
+ const cushion=tree.children.find(m=>m.userData.map==='moss');
+ const cords=rope();scene.add(tree,cords);
+ const floor=new T.Mesh(new T.CircleGeometry(37,96),new T.MeshStandardMaterial({
+    map:t.earth,normalMap:t.earthN,normalScale:new T.Vector2(.91,.91),color:0xb6b191,roughness:1
+ }));
+ floor.material.transparent=true;floor.material.depthWrite=false;
+ floor.material.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec2 soil;\n'+shader.vertexShader.replace('#include <project_vertex>','soil=position.xy;\n#include <project_vertex>');
+   shader.fragmentShader='varying vec2 soil;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     float r=length(soil);
+     float grass=smoothstep(2.4,5.5,r+.34*sin(4.*soil.x)*sin(2.1*soil.y));
+     diffuseColor.a*=1.-smoothstep(5.2,12.6,r);
+     outgoingLight=mix(outgoingLight*vec3(.68,.77,.71),outgoingLight*vec3(.54,1.04,.45)+vec3(.062,.088,.023),grass);
+     outgoingLight*=.38+.62*smoothstep(.98,3.05,r);
+     #include <opaque_fragment>`);
+ };
+ floor.rotation.x=-Math.PI*.5;floor.position.y=-.008;floor.receiveShadow=true;
+ t.earth.repeat.set(28,28);t.earthN.repeat.set(28,28);
+ let ground=undergrowth();scene.add(floor,ground);
+ const sky=makeSky(t);scene.add(sky);
+ const hemi=new T.HemisphereLight(0xfff9ed,0x9ba985,1.57);
+ const sun=new T.DirectionalLight(0xffedc3,3.12);
+ sun.position.set(15,16,8);sun.target.position.set(0,6,0);
+ sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?1536:3072);
+ Object.assign(sun.shadow.camera,{left:-10.6,right:10.6,bottom:-11,top:11,near:1,far:48});sun.shadow.camera.updateProjectionMatrix();
+ sun.shadow.bias=-.00015;sun.shadow.normalBias=.017;sun.shadow.radius=1.6;
+ const rim=new T.DirectionalLight(0xfff3ce,1.11);rim.position.set(3.21,4.72,-6.11);
+ const fill=new T.DirectionalLight(0xe0edff,.69);fill.position.set(-5.71,2.48,2.56);
+ scene.add(hemi,sun,sun.target,rim,fill);
+ scene.fog=new T.FogExp2(0xb6bda8,.0055);
+ let W,H,small,positions,aims;
+ function size(w,h){
+   W=w;H=h;small=w/h<=1.1;
+   let dpr=Math.min(Math.max(1.18,window.devicePixelRatio||1),Math.sqrt((mobile?1170000:2700000)/(w*h)),1.8);
+   renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);
+   const v=renderer.getDrawingBufferSize(new T.Vector2());render.size(v.x,v.y);
+   camera.aspect=w/h;
+   const targets=stops.map(q=>vec(...q[1])),path=stops.map(q=>vec(...q[0]));
+   if(small){
+    path[0]=vec(-1.27,.85,5.26);targets[0]=vec(.02,.8,1.05);
+    path[2]=vec(-.75,2.11,2.55);
+    path[3]=vec(.59,3.49,2.326);
+    path[5]=vec(1.116,8.03,4.045);
+    path[7]=vec(.814,14.2,4.049);
+    path[8]=vec(.602,14.785,4.079);
+    path[9]=vec(.68,15.86,7.88);
+    path[10]=vec(4.5,4.1,maxForPortrait(w,h));
+   }
+   positions=new T.CatmullRomCurve3(path,false,'centripetal');
+   aims=new T.CatmullRomCurve3(targets,false,'centripetal');
+ }
+ function maxForPortrait(w,h){return Math.min(62,Math.max(26,22*h/w))}
+ const camAt=new T.Vector3();
+ function draw(at,orbit){
+    const c=clamp(at,0,10),i=Math.min(9,Math.floor(c)),v=c-i;
+    const k=smooth(0,1,v);
+    let p=positions.getPoint(c*.1),target=aims.getPoint(c*.1);
+    let fov=mix(stops[i][2],stops[i+1][2],k);
+    let blur=mix(stops[i][3],stops[i+1][3],k);
+    let shiftH=small?0:.19,shiftV=small?-.193:0;
+    if(small)fov+=mix(i===10?1:10,i===9?1:10,k);
+    if(i===9) {p.y+=Math.sin(v*Math.PI)*2.21;p.x+=Math.sin(v*Math.PI)*3.49}
+    if(orbit){
+       p=orbit.camera;target=orbit.target;fov=47;blur=1.75;shiftH=shiftV=0;
+    }
+    const altitude=orbit?0:smooth(8.8,15.2,p.y);
+    sky.material.uniforms.level.value=altitude;
+    sky.position.copy(p);
+    camera.position.copy(p);camera.fov=fov;camera.lookAt(target);
+    camera.setViewOffset(W,H,-W*shiftH,-H*shiftV,W,H);
+    camera.updateMatrixWorld(true);
+    ground.visible=!!orbit||p.y<6||p.distanceTo(target)>12;
+    floor.visible=!!orbit||p.y<8||p.distanceTo(target)>14;
+    const near=target.distanceTo(p);
+    cushion.visible=!!orbit||c<6.45||c>9.30;
+    cords.userData.radius(near);render.draw(near,blur,!orbit&&!Number.isInteger(c));
+    camAt.copy(target).project(camera);
+    return {x:(1+camAt.x)*W/2,y:(1-camAt.y)*H/2,p:camera.position.clone(),target,near};
+ }
+ return {draw,size,tree,scene,camera,renderer};
+}
