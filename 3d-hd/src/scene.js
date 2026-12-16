@@ -1,4 +1,5 @@
 import * as T from 'three';
+import levels from './levels.json';
 import { makeOak } from './oak.js';
 import { undergrowth } from './undergrowth.js';
 
@@ -207,25 +208,27 @@ export async function makeView(canvas,report){
  renderer.shadowMap.needsUpdate=true;
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(54,1,.009,122),mobile=matchMedia('(pointer:coarse)').matches;
  const render=optics(renderer,scene,camera,mobile);
- const load=new T.TextureLoader(),t={};
+ const loader=new T.ImageLoader(), t={};
+ const online=!window.OAK_ASSETS;
  let done=0;
+ function scaled(image,k){
+   if(!mobile)return image;
+   const size=({bark:2048,normal:1536,moss:1536,mossN:1024,earth:1024,meadow:2048,summit:2048,twig:768,leaf:1024})[k];
+   if(!size||image.width<=size)return image;
+   const tmp=document.createElement('canvas');
+   tmp.width=size; tmp.height=Math.round(size*image.height/image.width);
+   const context=tmp.getContext('2d');
+   if(!context)return image;
+   context.imageSmoothingQuality='high';
+   context.drawImage(image,0,0,tmp.width,tmp.height);
+   return tmp;
+ }
+ // Only small, embedded texture levels block the first frame on the web.
+ // An offline file already has all the originals in memory.
  await Promise.all(Object.entries(files).map(async([k,f])=>{
-    let img=await load.loadAsync(file(f));
-    // Keep the high-frequency bark relief, but limit GPU texture memory on phones.
-    if(mobile){
-      const size=({bark:2048,normal:1536,moss:1536,mossN:1024,earth:1024,meadow:2048,summit:2048,twig:768,leaf:1024})[k];
-      const image=img.image;
-      if(size && image.width>size){
-        const tmp=document.createElement('canvas');
-        tmp.width=size; tmp.height=Math.round(size*image.height/image.width);
-        const context=tmp.getContext('2d');
-        if(context){
-          context.imageSmoothingQuality='high';
-          context.drawImage(image,0,0,tmp.width,tmp.height);
-          img.image=tmp;
-        }
-      }
-    }
+    const source=online?levels[f]:file(f);
+    const img=new T.Texture(scaled(await loader.loadAsync(source),k));
+    img.needsUpdate=true;
     img.colorSpace=['normal','earthN','mossN'].includes(k)?T.NoColorSpace:T.SRGBColorSpace;
     if(!['leaf','twig'].includes(k))img.wrapS=img.wrapT=T.RepeatWrapping;
     if(['meadow','summit'].includes(k))img.wrapT=T.ClampToEdgeWrapping;
@@ -316,5 +319,34 @@ export async function makeView(canvas,report){
     camAt.copy(target).project(camera);
     return {x:(1+camAt.x)*W/2,y:(1-camAt.y)*H/2,p:camera.position.clone(),target,near};
  }
- return {draw,size,tree,scene,camera,renderer};
+ // Keep the meshes, camera and material bindings intact while images stream in.
+ function loadDetails(redraw){
+   if(!online)return;
+   let pending=false;
+   const refresh=()=>{
+     if(pending)return;
+     pending=true;
+     requestAnimationFrame(()=>{pending=false;redraw()});
+   };
+   const queue=['bark','moss','normal','leaf','twig','mossN','meadow','earth','earthN','scar','summit'];
+   async function fetchNext(){
+     while(queue.length){
+       const k=queue.shift();
+       try{
+         const image=scaled(await loader.loadAsync(file(files[k])),k);
+         const tex=t[k];
+         // Release the previous allocation before changing dimensions.
+         tex.dispose();
+         tex.image=image;
+         tex.needsUpdate=true;
+         if(k==='twig'||k==='leaf')renderer.shadowMap.needsUpdate=true;
+         refresh();
+       }catch(error){
+         console.warn('Vorschautextur bleibt aktiv',files[k],error);
+       }
+     }
+   }
+   for(let i=0;i<4;i++)fetchNext();
+ }
+ return {draw,size,tree,scene,camera,renderer,loadDetails};
 }

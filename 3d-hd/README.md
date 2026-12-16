@@ -6,7 +6,7 @@ Die Kamera folgt einer rund 15 Meter hohen Stieleiche vom Wurzelansatz am Boden 
 
 **Frei drehen** öffnet die Gesamtansicht. Mit der Maus oder einem Finger lässt sich die Eiche drehen. Mausrad, zwei Finger oder die Schaltflächen + und − verändern die Entfernung. **Esc** führt zum Aufstieg zurück.
 
-Die 3D-Ansicht braucht WebGL 2. Wer im Betriebssystem eine reduzierte Bewegung eingestellt hat, wechselt direkt zwischen den Haltepunkten.
+Die 3D-Ansicht braucht WebGL 2. Die Webversion lädt zuerst kleine Texturen für den sofortigen Aufstieg. Die hochaufgelösten Oberflächen folgen automatisch im Hintergrund. Auf Mobilgeräten werden die größten Texturen vor dem Übertragen an die Grafikkarte verkleinert. Wer im Betriebssystem eine reduzierte Bewegung eingestellt hat, wechselt direkt zwischen den Haltepunkten.
 
 ## Die neun Stationen
 
@@ -32,7 +32,7 @@ Die elf Modellteile umfassen Stamm, Wurzeln, Kronengerüst, Äste, junge Triebe,
 
 ## Logo und Texte
 
-Das [Originalzeichen](https://static.wixstatic.com/media/f0853b_4fa1d8f7e8914383b02604ed0ed22ccf~mv2.png) stammt von [Baumpflege Berger in Bottrop Kirchhellen](https://www.baumpflege-berger.de/). Die Start- und Schlussansicht verwenden den Wortlaut der Firmenwebsite. Die Formulierung zur Arbeit in der Krone stammt aus der [Leistungsübersicht](https://www.baumpflege-berger.de/leistungen). Die übrigen Stationen wurden für diesen Rundgang verfasst. Die CC0-Angaben für die Materialien beziehen sich ausschließlich auf die jeweiligen Texturen.
+Das [Originalzeichen](https://static.wixstatic.com/media/f0853b_4fa1d8f7e8914383b02604ed0ed22ccf~mv2.png) stammt von [Baumpflege Berger in Bottrop Kirchhellen](https://www.baumpflege-berger.de/). Für die Webansicht wird das Logo platzsparend als WebP ausgeliefert. Die Start- und Schlussansicht verwenden den Wortlaut der Firmenwebsite. Die Formulierung zur Arbeit in der Krone stammt aus der [Leistungsübersicht](https://www.baumpflege-berger.de/leistungen). Die übrigen Stationen wurden für diesen Rundgang verfasst. Die CC0-Angaben für die Materialien beziehen sich ausschließlich auf die jeweiligen Texturen.
 
 ## Entwicklung
 
@@ -43,6 +43,7 @@ Die statische Website liegt vollständig in diesem Verzeichnis. Die Website ben�
 - `src/undergrowth.js` erzeugt Gräser, Farne, Laub und Eicheln.
 - `src/scene.js` legt die 3D-Kamera, ihre Kurven, den Fokus, das Licht und die Materialien fest.
 - `src/app.js` verbindet Scrollposition, Menüpunkte und freie Drehung mit der Szene.
+- `src/levels.json` enthält die erste Auflösungsstufe der Texturen.
 - `src/thumbs.json` enthält kleine Vorschaubilder für das Stationsmenü.
 - `index.html` und `styles.css` enthalten die Texte, die Navigation und das responsive Layout.
 

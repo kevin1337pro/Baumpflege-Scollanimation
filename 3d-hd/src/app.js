@@ -220,6 +220,10 @@ async function start(){
  bind();layout();followLink();report(1);
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(new Error('WebGL context lost'))});
  canvas.addEventListener('webglcontextrestored',()=>location.reload());
- requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.inert=false;id('loading').hidden=true}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    stage.inert=false;
+    id('loading').hidden=true;
+    view.loadDetails(()=>paint(true));
+ }));
 }
 start().catch(fail);
