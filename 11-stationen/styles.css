@@ -229,6 +229,7 @@ header{align-items:flex-start}
 /* The pinned service name is the only heading at each stop. */
 .detail{width:45vw;transform:translateY(-49%)}
 .detail h2{font-size:min(6.15vw,11.3vh,138px);font-weight:395;letter-spacing:-.03em;line-height:1.04;text-shadow:0 .04em .25em #05120b45}
+.detail .description{margin-top:clamp(12px,2.2vh,28px);max-width:min(100%,24em);text-wrap:balance;color:#fbfaef;text-shadow:0 1px 5px #061109a6}
 .service{display:inline-block;width:max-content;white-space:nowrap;vertical-align:top;color:inherit;text-decoration:none}
 .service em{color:#ffcb81;font-weight:375}
 .service svg{color:#ffcb81;width:.355em;height:.355em;vertical-align:.32em;margin-left:.23em;stroke-width:1.55;transition:transform .23s}
@@ -246,10 +247,12 @@ header{align-items:flex-start}
 @media(max-height:680px) and (max-aspect-ratio:11/10){
  .copy.detail{bottom:17%}
  .detail .folio{margin-bottom:1.7vh}
+ .detail .description{margin-top:10px}
 }
 @media(max-height:600px) and (min-aspect-ratio:11001/10000){
  .detail{width:47vw;top:50%}
  .detail .folio{margin-bottom:2vh}
+ .detail .description{margin-top:clamp(7px,2vh,11px)}
  .detail h2{font-size:min(6.25vw,10vh)}
 }
 @media(max-width:900px){

@@ -1,8 +1,8 @@
 # Baumpflege Berger · Elf Stationen an der 3D-Eiche
 
-[Im Browser aufsteigen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/11-stationen/?v=flug) · [HD-Fassung mit Baumwissen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/3d-hd/) · [Ursprüngliche Bildfolge](https://kevin1337pro.github.io/Baumpflege-Scollanimation/)
+[Im Browser aufsteigen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/11-stationen/?v=kurz) · [HD-Fassung mit Baumwissen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/3d-hd/) · [Ursprüngliche Bildfolge](https://kevin1337pro.github.io/Baumpflege-Scollanimation/)
 
-Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Beim Scrollen und Wischen beschleunigt die Kamera sanft und bremst vor jedem Halt ab. Während der Ankunft erscheint die Überschrift. Bei der Weiterfahrt blendet sie wieder aus. Am goldenen Punkt lässt sich die Überschrift ein- und ausblenden. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
+Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Beim Scrollen und Wischen beschleunigt die Kamera sanft und bremst vor jedem Halt ab. Bei der Ankunft erscheinen die Überschrift und eine kurze Beschreibung. Bei der Weiterfahrt blenden beide wieder aus. Über den goldenen Punkt lassen sie sich auch von Hand ein- und ausblenden. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
 
 **Frei drehen** öffnet die Gesamtansicht. Mit der Maus oder einem Finger lässt sich die Eiche drehen. Mausrad, zwei Finger oder die Schaltflächen + und − verändern die Entfernung. **Esc** führt zum Aufstieg zurück.
 
@@ -10,7 +10,7 @@ Die 3D-Ansicht braucht WebGL 2. Die Webversion lädt zuerst kleine Texturen für
 
 ## Elf Stationen, elf Leistungen
 
-An jedem Halt steht der Name einer Leistung als Überschrift. Ein Klick darauf öffnet den zugehörigen Eintrag auf der Firmenwebsite. Im Stationsmenü stehen dieselben Leistungsnamen. Die Eiche veranschaulicht das gesamte Angebot. Das Blütenbeet steht für die Friedhofsgärtnerei, die Feinäste und die Triebspitze für Schnittarbeiten an anderen Gehölzen. Zwischen Borke und Astgabel führt die Kamera an der Astwunde und dem Ansatz der Krone vorbei.
+An jedem Halt steht unter dem Leistungsnamen eine Kurzbeschreibung aus der Leistungsliste. Ein Klick auf die Überschrift öffnet den zugehörigen Eintrag auf der Firmenwebsite. Im Stationsmenü stehen dieselben Leistungsnamen. Die Eiche veranschaulicht das gesamte Angebot. Das Blütenbeet steht für die Friedhofsgärtnerei, die Feinäste und die Triebspitze für Schnittarbeiten an anderen Gehölzen. Zwischen Borke und Astgabel führt die Kamera an der Astwunde und dem Ansatz der Krone vorbei.
 
 | Nr. | Station | Leistung |
 | --- | --- | --- |
