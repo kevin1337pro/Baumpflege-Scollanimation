@@ -24,7 +24,11 @@ footer{bottom:max(env(safe-area-inset-bottom),var(--edge))}
 #menu:hover svg{transform:translateX(-4px)}
 .copy{position:absolute;top:50.5%;left:var(--left);transform:translateY(-46%);width:48vw;z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .40s cubic-bezier(.36,0,.42,1),visibility 0s .40s}
 .copy.shown{visibility:visible;opacity:1;transition:opacity .64s cubic-bezier(.22,.6,.35,1),visibility 0s;pointer-events:auto}
-.copy.shown.direct{transition-delay:.32s}
+/* The paragraph follows the title on arrival and leaves ahead of it. */
+.copy.shown.direct{--jump-delay:.36s;transition-delay:var(--jump-delay)}
+.detail:not(.shown){transition:opacity .28s cubic-bezier(.36,0,.42,1) .15s,visibility 0s .43s}
+.detail .description{opacity:0;transition:opacity .21s cubic-bezier(.32,0,.40,1)}
+.detail.shown .description{opacity:1;transition:opacity .52s cubic-bezier(.24,.56,.34,1) calc(var(--jump-delay,0s) + .18s)}
 .copy.shown p{pointer-events:auto}
 h1,h2,.heroTitle{font-family:News,Georgia,serif;font-size:min(8.08vw,14.4vh,166px);font-weight:385;letter-spacing:-.018em;word-spacing:.025em;line-height:.96;font-optical-sizing:auto;text-shadow:0 .04em .25em rgba(5,13,8,.08)}
 em{font-weight:365}

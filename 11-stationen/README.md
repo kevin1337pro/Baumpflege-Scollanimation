@@ -1,8 +1,8 @@
 # Baumpflege Berger · Elf Stationen an der 3D-Eiche
 
-[Im Browser aufsteigen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/11-stationen/?v=kurz) · [HD-Fassung mit Baumwissen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/3d-hd/) · [Ursprüngliche Bildfolge](https://kevin1337pro.github.io/Baumpflege-Scollanimation/)
+[Im Browser aufsteigen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/11-stationen/?v=sonne) · [HD-Fassung mit Baumwissen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/3d-hd/) · [Ursprüngliche Bildfolge](https://kevin1337pro.github.io/Baumpflege-Scollanimation/)
 
-Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Beim Scrollen und Wischen beschleunigt die Kamera sanft und bremst vor jedem Halt ab. Bei der Ankunft erscheinen die Überschrift und eine kurze Beschreibung. Bei der Weiterfahrt blenden beide wieder aus. Über den goldenen Punkt lassen sie sich auch von Hand ein- und ausblenden. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
+Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Beim Scrollen und Wischen beschleunigt die Kamera sanft und bremst vor jedem Halt ab. Beim Ankommen erscheint zuerst die Überschrift. Die Kurzbeschreibung folgt 180 Millisekunden später. Beim Weiterscrollen verschwindet zuerst der Beschreibungstext, dann die Überschrift. Über den goldenen Punkt lassen sie sich auch von Hand ein- und ausblenden. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
 
 **Frei drehen** öffnet die Gesamtansicht. Mit der Maus oder einem Finger lässt sich die Eiche drehen. Mausrad, zwei Finger oder die Schaltflächen + und − verändern die Entfernung. **Esc** führt zum Aufstieg zurück.
 
@@ -33,6 +33,8 @@ Der Baum ist ein eigens konstruiertes Modell einer Stieleiche (*Quercus robur*).
 Die Äste bilden einen verbreiterten Ansatz am tragenden Ast. Die Wölbung orientiert sich am jeweiligen Querschnitt. Die Blattstiele führen bis zur Mittelrippe. Das Moos bildet kleine, ungleich verteilte Polster mit einzelnen Trieben und Sporenkapseln.
 
 Die elf Modellteile umfassen Stamm, Wurzeln, Kronengerüst, Äste, junge Triebe, Überwallung, Schnittfläche, Moospolster, Blätter, Laubzweige, Knospen und Mooskapseln. Die Blattflächen in der Nahaufnahme sind einzeln gewölbt. Für dichte Bereiche der Krone werden zusätzlich gebogene Flächen mit freigestellten Zweigen verwendet. Alle Flächen haben feste Positionen und Ausrichtungen im Raum. Der Baum ist statisch. Kamera, Kletterseil, Beleuchtung, Wiese, Bodenpflanzen und die beiden Panoramen gehören zur Webszene.
+
+Das Sonnenlicht fällt von rechts oben auf den Baum. Die Äste und Blätter werfen ihre Schatten auf die Rinde. Ein zusätzliches Lichtmuster orientiert sich am Sonnenstand und bleibt während der Fahrt an denselben Stellen am Baum. In den hellsten Bereichen wird der Kontrast sanft reduziert, damit feine Strukturen sichtbar bleiben.
 
 ## Logo und Texte
 

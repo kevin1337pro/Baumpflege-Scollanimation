@@ -146,17 +146,44 @@ function optics(renderer,scene,camera,low){
    renderer.setRenderTarget(buffer);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(lens,screen);
  }};
 }
+// The same sunlight direction drives shadows, leaf transmission and bark detail.
+const sunOffset=vec(13,11,11);
+// Keep texture contrast in bright areas before writing the 8-bit lens buffer.
+const softHighlights=`
+   vec3 bright=max(outgoingLight-vec3(.50),vec3(0.));
+   outgoingLight=min(outgoingLight,vec3(.50))+bright/(1.+bright*2.45);
+`;
+// Shared, repeatable field for soft gaps in the canopy, in light space.
+// The shadow map still supplies the silhouettes of individual leaves.
+function canopyMask(){
+ const side=128, pixels=new Uint8Array(side*side);
+ let seed=127;
+ for(let j=0;j<pixels.length;j++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    pixels[j]=seed>>>24;
+ }
+ const mask=new T.DataTexture(pixels,side,side,T.RedFormat);
+ mask.wrapS=mask.wrapT=T.RepeatWrapping;
+ mask.magFilter=T.LinearFilter;
+ mask.minFilter=T.LinearMipmapLinearFilter;
+ mask.generateMipmaps=true;
+ mask.needsUpdate=true;
+ return mask;
+}
 function wood(map,t){
  const textured=map==='bark', moss=map==='moss', foliage=map==='leaf'||map==='twig';
  let m;
  if(foliage){
    m=new T.MeshLambertMaterial({map:t[map],vertexColors:true,side:T.DoubleSide,alphaTest:.425,shadowSide:T.DoubleSide});
    m.onBeforeCompile=shader=>{
-     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-       float veinLight=max(0.,dot(normal,normalize(vec3(.5,.8,.2))));
-       vec3 sky=normalize(mat3(viewMatrix)*vec3(.69,.7,.25));
-       float back=smoothstep(.12,1.,abs(dot(normal,sky)));
-       outgoingLight+=diffuseColor.rgb*vec3(.41,.44,.21)*(.68-.21*veinLight+.6*back);
+     shader.uniforms.sunOffset={value:sunOffset};
+     shader.fragmentShader='uniform vec3 sunOffset;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+       vec3 ray=normalize(mat3(viewMatrix)*sunOffset);
+       float facing=dot(normal,ray);
+       // Transmitted sunlight warms the underside of foliage seen against the sky.
+       float through=smoothstep(.02,.95,-facing);
+       outgoingLight+=diffuseColor.rgb*(vec3(.26,.32,.14)+vec3(1.05,.96,.35)*through);
+       ${softHighlights}
        #include <opaque_fragment>`);
    };
  }else if(!map){
@@ -172,27 +199,32 @@ function wood(map,t){
  if(textured||moss||map==='scar'){
    m.customProgramCacheKey=()=>map;
    m.onBeforeCompile=shader=>{
+     shader.uniforms.sunOffset={value:sunOffset};
+     shader.uniforms.canopy={value:t.canopy};
      shader.uniforms.growth={value:t.moss};
      shader.vertexShader='varying vec3 surfaceP; varying float colonized; attribute float patina;\n'+shader.vertexShader.replace('#include <project_vertex>','surfaceP=position;colonized='+(map==='scar'?'-1.0':'patina')+';\n#include <project_vertex>');
-     shader.fragmentShader='uniform sampler2D growth; varying vec3 surfaceP; varying float colonized;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     shader.fragmentShader='uniform vec3 sunOffset; uniform sampler2D growth,canopy; varying vec3 surfaceP; varying float colonized;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
        vec3 pt=surfaceP;
-       vec2 q=vec2(pt.x-1.11*pt.y,pt.z-.59*pt.y);
-       vec3 sunDirection=normalize(mat3(viewMatrix)*vec3(.78,.57,.45));
+       vec2 q=(pt.xz-pt.y*sunOffset.xz/sunOffset.y)/128.;
+       vec3 sunDirection=normalize(mat3(viewMatrix)*sunOffset);
        vec3 sunV=normalize(mat3(viewMatrix)*vec3(-.72,.47,.21));
        float sunFace=max(0.,dot(normal,sunDirection));
        float sideFill=max(0.,dot(normal,sunV));
-       float flicker=sin(q.x*4.+sin(q.y*13.))+sin(q.y*5.2+sin(q.x*7.7))*.8+.57*sin(31.*q.x+21.*q.y)+.3*cos(45.*q.y-14.*q.x);
-       float sunfleck=smoothstep(.44,1.63,flicker)*(.95-.58*smoothstep(3.,11.,pt.y));
+       vec2 tilted=mat2(.8,.6,-.6,.8)*q;
+       float gaps=texture2D(canopy,q*2.35).r-.5;
+       gaps+=.72*(texture2D(canopy,tilted*6.7).r-.5);
+       gaps+=.45*(texture2D(canopy,q*16.1).r-.5);
+       float sunfleck=smoothstep(.035,.34,gaps)*(1.-.39*smoothstep(3.,11.,pt.y));
        float contact=.38+.62*smoothstep(-.04,.28,pt.y);
-       outgoingLight*=contact*(.91+.30*sunFace+.15*sideFill);
-       outgoingLight+=contact*diffuseColor.rgb*vec3(1.,.86,.55)*sunfleck*(.24+sunFace)*1.58;
+       outgoingLight*=contact*(1.01+.36*sunFace+.16*sideFill);
+       outgoingLight+=contact*diffuseColor.rgb*vec3(1.,.86,.59)*sunfleck*(.22+sunFace)*2.56;
        ${textured?`
          // A thinner film colonizes the fissures beyond the geometry of the mound.
          vec2 patchCoord=vMapUv*2.46;
          vec3 mossTint=texture2D(growth,patchCoord).rgb;
          float green=mossTint.g;
          float spread=smoothstep(-.225,.25,colonized+.72*(green-.16)-.48*(diffuseColor.g-.15));
-         float base=.86+sunFace*.52+(.45+sunFace)*sunfleck;
+         float base=1.04+sunFace*1.03+(.5+sunFace)*sunfleck*1.46;
          outgoingLight=mix(outgoingLight,contact*base*mossTint*vec3(.82,.71,.50),spread*.91);
          // Lichen colonies break up repeated bark in the transition zone.
          float fleck=texture2D(growth,vMapUv*1.054+.58).g;
@@ -204,9 +236,10 @@ function wood(map,t){
          // Soft, diffuse tips catch skylight, the cushion stays dark at the stem.
          float fuzz=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.1);
          outgoingLight+=contact*diffuseColor.rgb*(vec3(.28,.29,.12)+vec3(.25,.23,.09)*fuzz);
-         outgoingLight*=vec3(1.09,.92,.79);
+         outgoingLight*=vec3(1.12,.99,.86);
          outgoingLight+=vec3(.009,.013,.002)*contact;
        `:''}
+       ${softHighlights}
        #include <opaque_fragment>`);
    };
  }
@@ -245,6 +278,7 @@ export async function makeView(canvas,report){
     img.anisotropy=['leaf','twig','meadow','summit'].includes(k)?1:4;
     t[k]=img;report(++done/Object.keys(files).length*.78);
  }));
+ t.canopy=canopyMask();
  const tree=makeOak();report(.87);
  let mats={};for(const mesh of tree.children){
     let key=mesh.userData.map;
@@ -271,14 +305,14 @@ export async function makeView(canvas,report){
  const ground=undergrowth();ground.add(lawn(),flowers());scene.add(floor,ground);
  partition(tree);partition(ground);
  const sky=makeSky(t);scene.add(sky);
- const hemi=new T.HemisphereLight(0xfff9ed,0x9ba985,1.57);
- const sun=new T.DirectionalLight(0xffedc3,3.12);
- sun.position.set(15,16,8);sun.target.position.set(0,6,0);
+ const hemi=new T.HemisphereLight(0xfff9f0,0xb4b399,1.95);
+ const sun=new T.DirectionalLight(0xffedca,5.95);
+ sun.target.position.set(0,6,0);sun.position.copy(sun.target.position).add(sunOffset);
  sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?1536:3072);
  Object.assign(sun.shadow.camera,{left:-10.6,right:10.6,bottom:-11,top:11,near:1,far:48});sun.shadow.camera.updateProjectionMatrix();
  sun.shadow.bias=-.00015;sun.shadow.normalBias=.017;sun.shadow.radius=1.6;
- const rim=new T.DirectionalLight(0xfff3ce,1.11);rim.position.set(3.21,4.72,-6.11);
- const fill=new T.DirectionalLight(0xe0edff,.69);fill.position.set(-5.71,2.48,2.56);
+ const rim=new T.DirectionalLight(0xfff3d9,1.58);rim.position.set(3.21,4.72,-6.11);
+ const fill=new T.DirectionalLight(0xe0edff,.87);fill.position.set(-5.71,2.48,2.56);
  scene.add(hemi,sun,sun.target,rim,fill);
  scene.fog=new T.FogExp2(0xb6bda8,.0055);
  let W,H,small,positions,aims,distances;
