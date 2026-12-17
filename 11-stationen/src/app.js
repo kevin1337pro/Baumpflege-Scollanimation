@@ -1,5 +1,6 @@
 import {Vector3} from 'three';
 import {makeView} from './scene.js';
+import {follow,cameraTime} from './motion.js';
 import thumbs from './thumbs.json';
 
 const id=s=>document.getElementById(s);
@@ -20,19 +21,25 @@ const cards=names.map((name,i)=>{
   button.append(box,label,count);id('chapters').append(button);return button;
 });
 let W=0,H=0,step=0,goal=0,pos=0,rounded=-1,active=-1,folded=false;
+let velocity=0,dirty=false,touching=false;
 let request=0,previous=0,settleTimer,direction=1,view,at=-1,projection,free=false;
 function present(i,refresh=false){
   if(i===active&&!refresh)return;
+  // Menu and hash jumps have no travel time separating the two titles.
+  const direct=i>=0&&active>=0&&i!==active&&!folded;
   if(i!==active)folded=false;
   active=i;
   const details=i>0&&i<end;
   frames.forEach((card,j)=>{
     const show=j===i&&!folded;
+    if(!show)card.classList.remove('direct');
+    if(show&&direct)card.classList.add('direct');
     card.classList.toggle('shown',show);
     card.setAttribute('aria-hidden',String(!show));
     card.inert=!show;
   });
   pin.classList.toggle('visible',details);
+  pin.inert=!details;
   pin.setAttribute('aria-expanded',String(details&&!folded));
   lead.classList.toggle('on',details&&!folded);
   if(!details)return;
@@ -48,11 +55,9 @@ function present(i,refresh=false){
 function paint(refresh=false){
  if(free){drawOrbit();return}
  const s=still.matches?Math.round(pos):pos, near=Math.round(s);
- const i=Math.min(end-1,Math.floor(s)),start=i===0?.025:.19;
- // The climb from the trunk to the fork includes two intermediate camera keys.
- const throughTrunk=i===6;
- const low=throughTrunk?.065:start,high=throughTrunk?.935:.81;
- const to=i+ease(clamp(0,1,(s-i-low)/(high-low)));
+ // At high scroll speeds, glide past skipped stops without pulsing to a halt.
+ const flyBy=ease(clamp(0,1,(Math.abs(velocity)-1.8)/1.55));
+ const to=s+(cameraTime(s)-s)*(1-.88*flyBy);
  if(to!==at||refresh){
    projection=view.draw(to);
    at=to;
@@ -65,37 +70,46 @@ function paint(refresh=false){
    next.classList.toggle('restart',near===end);
    cards.forEach((link,j)=>j===near?link.setAttribute('aria-current','step'):link.removeAttribute('aria-current'));
  }
- present(Number.isInteger(to)?near:-1,refresh);
+ // Start fading during the approach. Ignore intermediate stops during a fling.
+ const distance=Math.abs(s-near);
+ const arriving=Math.abs(goal-near)<.15 && (goal-near)*(s-near)<=0;
+ const show=still.matches||distance<.075||(arriving&&distance<.165);
+ const passing=near!==active&&!still.matches&&Math.abs(goal-near)>.19;
+ present(show&&!passing?near:-1,refresh);
 }
 function tick(time){
  request=0;
- const dt=clamp(5,70,time-previous);previous=time;
- const diff=goal-pos;
- if(still.matches||Math.abs(diff)<.001)pos=goal;
- else {
-   // Allow time for the full camera move from the bark up to the fork.
-   const onTrunk=(pos>6&&pos<7)||(pos===6&&diff>0)||(pos===7&&diff<0);
-   const maxStep=onTrunk&&Math.abs(diff)<1.25?clamp(.015,.047,dt/690):.105;
-   pos+=clamp(-maxStep,maxStep,diff*(1-Math.exp(-dt/84)));
+ const dt=clamp(0,.055,(time-previous)/1000);previous=time;
+ if(!free){
+   if(still.matches){pos=goal;velocity=0}
+   else [pos,velocity]=follow(pos,velocity,goal,dt);
  }
- paint();
+ paint(dirty);
+ dirty=false;
  if(!free&&pos!==goal)request=requestAnimationFrame(tick);
 }
 function schedule(){
- if(!request){previous=performance.now()-16;request=requestAnimationFrame(tick)}
+ if(!request){previous=performance.now();request=requestAnimationFrame(tick)}
+}
+function settle(){
+ clearTimeout(settleTimer);
+ if(touching||free||route.open||still.matches||Number.isInteger(goal))return;
+ settleTimer=setTimeout(()=>{
+   if(touching||free||route.open)return;
+   const near=Math.round(goal),threshold=Math.min(.09,48/step);
+   // Ignore small trackpad drift, otherwise complete the move in its direction.
+   const stop=Math.abs(goal-near)<=threshold?near:direction>0?Math.ceil(goal):Math.floor(goal);
+   jump(stop,{settling:true});
+ },215);
 }
 function onScroll(){
  if(free||!step)return;
- const nextPos=clamp(0,end,window.scrollY/step);
- if(Math.abs(nextPos-goal)>.0001)direction=nextPos>goal?1:-1;
- goal=nextPos;
- clearTimeout(settleTimer);
- if(!still.matches&&!route.open){
-   settleTimer=setTimeout(()=>{
-     const u=goal%1;
-     if(!free&&!route.open && u>(goal<1?.025:Math.floor(goal)===6?.065:.19) && u<(Math.floor(goal)===6?.935:.81))jump(direction>0?Math.ceil(goal):Math.floor(goal));
-   },340);
- }
+ const raw=clamp(0,end,window.scrollY/step),near=Math.round(raw);
+ // Ignore subpixel differences after a programmatic jump.
+ const target=Math.abs(raw-near)*step<1?near:raw;
+ if(target!==goal)direction=target>goal?1:-1;
+ goal=target;
+ settle();
  schedule();
 }
 // Fit complete German service names without breaking compound words.
@@ -126,18 +140,21 @@ function layout(){
  view.size(w,h);
  paint(true);
 }
-function jump(i,instant=false){
+function jump(i,{instant=false,settling=false}={}){
  clearTimeout(settleTimer);
  if(route.open)route.close();
  if(free)setFree(false);
- const dest=clamp(0,end,i),far=instant||still.matches||Math.abs(dest-pos)>1.3;
- if(far){pos=dest;goal=dest;paint()}
- window.scrollTo({top:dest*step,behavior:far?'instant':'smooth'});
+ const dest=clamp(0,end,i),far=instant||still.matches||(!settling&&Math.abs(dest-pos)>1.3);
+ // The camera handles easing. A native smooth scroll here would ease twice.
+ goal=dest;
+ window.scrollTo({top:dest*step,behavior:'instant'});
+ if(far){pos=dest;velocity=0;paint()}
+ else schedule();
  if(folded&&dest===active){folded=false;present(active,true)}
 }
 function followLink(){
  const dest=frames.findIndex(el=>el.id===location.hash.slice(1));
- if(dest>=0)jump(dest,true);
+ if(dest>=0)jump(dest,{instant:true});
 }
 
 // Orbit uses the same scene, preserving the scroll position while inspecting the tree.
@@ -161,7 +178,7 @@ function setFree(on){
  const label=on?'Zurück zum Aufstieg':'Eiche frei drehen';
  orbit.setAttribute('aria-label',label);orbit.title=label;
  orbit.querySelector('span').textContent=on?'Aufstieg':'Frei drehen';
- if(!on){pos=goal;orbit.focus({preventScroll:true});onScroll()}
+ if(!on){velocity=0;pos=goal;orbit.focus({preventScroll:true});onScroll()}
  paint(true);
 }
 function zoom(f){radius=clamp(10.7,66,radius*f);schedule()}
@@ -221,9 +238,14 @@ function bind(){
    }else if(d){e.preventDefault();jump(rounded+d)}
  });
  window.addEventListener('hashchange',followLink);
+ window.addEventListener('touchstart',()=>{touching=true;clearTimeout(settleTimer)},{passive:true});
+ for(const type of ['touchend','touchcancel'])window.addEventListener(type,e=>{
+   touching=e.touches.length>0;
+   settle();
+ },{passive:true});
  window.addEventListener('scroll',onScroll,{passive:true});
  window.addEventListener('resize',layout);
- still.addEventListener('change',()=>{pos=goal;layout()});
+ still.addEventListener('change',()=>{velocity=0;pos=goal;layout();settle()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint(true)});
 }
 function fail(err){
@@ -240,13 +262,13 @@ async function start(){
  if(!window.WebGL2RenderingContext||!canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'}))throw new Error('WebGL 2');
  view=await makeView(canvas,report);
  await document.fonts.ready;
- bind();layout();followLink();report(1);
+ bind();layout();followLink();settle();report(1);
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(new Error('WebGL context lost'))});
  canvas.addEventListener('webglcontextrestored',()=>location.reload());
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
     stage.inert=false;
     id('loading').hidden=true;
-    view.loadDetails(()=>paint(true));
+    view.loadDetails(()=>{dirty=true;schedule()});
  }));
 }
 start().catch(fail);

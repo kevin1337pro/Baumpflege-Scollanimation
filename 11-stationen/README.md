@@ -1,8 +1,8 @@
 # Baumpflege Berger · Elf Stationen an der 3D-Eiche
 
-[Im Browser aufsteigen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/11-stationen/) · [HD-Fassung mit Baumwissen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/3d-hd/) · [Ursprüngliche Bildfolge](https://kevin1337pro.github.io/Baumpflege-Scollanimation/)
+[Im Browser aufsteigen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/11-stationen/?v=flug) · [HD-Fassung mit Baumwissen](https://kevin1337pro.github.io/Baumpflege-Scollanimation/3d-hd/) · [Ursprüngliche Bildfolge](https://kevin1337pro.github.io/Baumpflege-Scollanimation/)
 
-Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Scrollen oder Wischen bewegt die Kamera. Am goldenen Punkt lässt sich die Überschrift ein- und ausblenden. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
+Die Kamera fährt von der Wiese über ein Blütenbeet und den Waldboden zu den Wurzeln einer rund 15 Meter hohen Stieleiche. Von dort steigt sie an der Borke entlang bis zum Kronendach. Beim Scrollen und Wischen beschleunigt die Kamera sanft und bremst vor jedem Halt ab. Während der Ankunft erscheint die Überschrift. Bei der Weiterfahrt blendet sie wieder aus. Am goldenen Punkt lässt sich die Überschrift ein- und ausblenden. Über **Stationen** oder die Pfeiltasten ist jeder Halt direkt erreichbar.
 
 **Frei drehen** öffnet die Gesamtansicht. Mit der Maus oder einem Finger lässt sich die Eiche drehen. Mausrad, zwei Finger oder die Schaltflächen + und − verändern die Entfernung. **Esc** führt zum Aufstieg zurück.
 
@@ -46,6 +46,8 @@ Die statische Website liegt vollständig in diesem Verzeichnis. Die Website ben�
 - `src/height.js` enthält die Höhenwerte von Borke und Moos für die Oberflächenstruktur.
 - `src/undergrowth.js`, `src/lawn.js` und `src/flowers.js` erzeugen Gräser, Blüten, Farne, Laub und Eicheln.
 - `src/scene.js` legt die 3D-Kamera, ihre Kurven, den Fokus, das Licht und die Materialien fest.
+- `src/motion.js` steuert Beschleunigung, Bremsweg und Haltezeiten.
+- `src/culling.js` unterteilt große Teile der Geometrie, damit die Grafikkarte bei Nahaufnahmen weniger Flächen außerhalb des Bildes berechnet.
 - `src/app.js` verbindet Scrollposition, Menüpunkte und freie Drehung mit der Szene.
 - `src/levels.json` enthält die erste Auflösungsstufe der Texturen.
 - `src/thumbs.json` enthält kleine Vorschaubilder für das Stationsmenü.

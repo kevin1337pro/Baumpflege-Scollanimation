@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {partition} from './culling.js';
 import {lawn} from './lawn.js';
 import {flowers} from './flowers.js';
 import levels from './levels.json';
@@ -85,13 +86,14 @@ function optics(renderer,scene,camera,low){
  const makeBuffer=()=>new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
  const rt=makeBuffer(),travel=makeBuffer();
  const opt=new T.ShaderMaterial({
-   uniforms:{picture:{value:rt.texture},depth:{value:rt.depthTexture},zPlanes:{value:new T.Vector2(camera.near,camera.far)},focus:{value:2},radius:{value:3},resolution:{value:new T.Vector2(1,1)}},
+   uniforms:{picture:{value:rt.texture},depth:{value:rt.depthTexture},zPlanes:{value:new T.Vector2(camera.near,camera.far)},focus:{value:2},radius:{value:3},taps:{value:14},resolution:{value:new T.Vector2(1,1)}},
    vertexShader:'varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}',
    fragmentShader:`
     varying vec2 coord;
     uniform sampler2D picture,depth;
     uniform vec2 zPlanes,resolution;
     uniform float focus,radius;
+    uniform int taps;
     float zAt(vec2 uv){float z=texture2D(depth,uv).r;return zPlanes.x*zPlanes.y/(zPlanes.y-z*(zPlanes.y-zPlanes.x));}
     void main(){
      float z=zAt(coord);
@@ -109,8 +111,9 @@ function optics(renderer,scene,camera,low){
      if(aperture>.30){
       float total=1.;vec2 duv=vec2(0.,1.);
       for(int i=0;i<${low?'7':'14'};i++){
+        if(i>=taps)break;
         duv=mat2(-.73737,.67549,-.67549,-.73737)*duv;
-        vec2 p=coord+duv*sqrt((float(i)+1.)/${low?'7.':'14.'})*aperture/resolution;
+        vec2 p=coord+duv*sqrt((float(i)+1.)/float(taps))*aperture/resolution;
         vec3 c=texture2D(picture,p).rgb;
         float w=clamp(zAt(p)/min(focus*2.,z),.04,1.);
         outc+=w*c;total+=w;
@@ -137,6 +140,7 @@ function optics(renderer,scene,camera,low){
    const buffer=moving&&travel.width<rt.width?travel:rt;
    opt.uniforms.resolution.value.set(buffer.width,buffer.height);
    opt.uniforms.picture.value=buffer.texture;
+   opt.uniforms.taps.value=low?(moving?5:7):(moving?8:14);
    opt.uniforms.depth.value=buffer.depthTexture;
    opt.uniforms.focus.value=f;opt.uniforms.radius.value=r;
    renderer.setRenderTarget(buffer);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(lens,screen);
@@ -265,6 +269,7 @@ export async function makeView(canvas,report){
  floor.rotation.x=-Math.PI*.5;floor.position.y=-.008;floor.receiveShadow=true;
  t.earth.repeat.set(28,28);t.earthN.repeat.set(28,28);
  const ground=undergrowth();ground.add(lawn(),flowers());scene.add(floor,ground);
+ partition(tree);partition(ground);
  const sky=makeSky(t);scene.add(sky);
  const hemi=new T.HemisphereLight(0xfff9ed,0x9ba985,1.57);
  const sun=new T.DirectionalLight(0xffedc3,3.12);
@@ -276,7 +281,7 @@ export async function makeView(canvas,report){
  const fill=new T.DirectionalLight(0xe0edff,.69);fill.position.set(-5.71,2.48,2.56);
  scene.add(hemi,sun,sun.target,rim,fill);
  scene.fog=new T.FogExp2(0xb6bda8,.0055);
- let W,H,small,positions,aims;
+ let W,H,small,positions,aims,distances;
  function size(w,h){
    W=w;H=h;small=w/h<=1.1;
    let dpr=Math.min(Math.max(1.18,window.devicePixelRatio||1),Math.sqrt((mobile?1170000:2700000)/(w*h)),1.8);
@@ -300,21 +305,61 @@ export async function makeView(canvas,report){
    }
    positions=new T.CatmullRomCurve3(path,false,'centripetal');
    aims=new T.CatmullRomCurve3(targets,false,'centripetal');
+   distances=Array.from({length:stops.length-3},(_,i)=>measure(i));
  }
  function maxForPortrait(w,h){return Math.min(62,Math.max(26,22*h/w))}
  const camAt=new T.Vector3();
- function draw(at,orbit){
-    // Camera keys at the old pruning wound and crown base sit between
-    // service stops 6 and 7. The camera travels through them without pausing.
+ // The climb from 6 to 7 passes two extra camera keys without a pause.
+ const key=t=>t+2*clamp(t-6,0,1);
+ function pose(c){
     const n=stops.length-1;
-    const c=clamp(at+2*clamp(at-6,0,1),0,n),i=Math.min(n-1,Math.floor(c)),v=c-i;
+    const i=Math.min(n-1,Math.floor(c)),v=c-i;
     const k=smooth(0,1,v);
     let p=positions.getPoint(c/n),target=aims.getPoint(c/n);
     let fov=mix(stops[i][2],stops[i+1][2],k);
     let blur=mix(stops[i][3],stops[i+1][3],k);
-    let shiftH=small?0:.19,shiftV=small?-.193:0;
     if(small)fov+=mix(10,i===n-1?1:10,k);
     if(i===n-1) {p.y+=Math.sin(v*Math.PI)*2.21;p.x+=Math.sin(v*Math.PI)*3.49}
+    return {p,target,fov,blur};
+ }
+ // Retain every camera pose, but distribute travel by the apparent motion.
+ // A metre close to the bark moves the image more than a metre in the wide shot.
+ function measure(stop){
+    const start=key(stop),span=key(stop+1)-start,count=64*span;
+    const lengths=new Float64Array(count+1);
+    let prev,axis,focus;
+    for(let j=0;j<=count;j++){
+       const sample=pose(start+span*j/count);
+       const direction=sample.target.clone().sub(sample.p);
+       const distance=direction.length();
+       if(prev){
+          const depth=Math.max(.35,(distance+focus)/2);
+          lengths[j]=lengths[j-1]+prev.p.distanceTo(sample.p)/depth
+            +.65*axis.angleTo(direction)+.12*Math.abs(Math.log(distance/focus))
+            +.01*Math.abs(sample.fov-prev.fov);
+       }
+       prev=sample;axis=direction;focus=distance;
+    }
+    const total=lengths[count];
+    // Keep a small time component so very short spans remain well conditioned.
+    for(let j=1;j<=count;j++)lengths[j]=.90*lengths[j]/total+.10*j/count;
+    return lengths;
+ }
+ function parameter(at){
+    if(Number.isInteger(at))return key(at);
+    const stop=Math.floor(at),u=at-stop,table=distances[stop];
+    let a=0,b=table.length-1;
+    while(b-a>1){
+       const mid=(a+b)>>1;
+       if(table[mid]<u)a=mid;else b=mid;
+    }
+    const fraction=(u-table[a])/(table[b]-table[a]);
+    return key(stop+(a+fraction)/(table.length-1));
+ }
+ function draw(at,orbit){
+    const c=parameter(at);
+    let {p,target,fov,blur}=pose(c);
+    let shiftH=small?0:.19,shiftV=small?-.193:0;
     if(orbit){
        p=orbit.camera;target=orbit.target;fov=47;blur=1.75;shiftH=shiftV=0;
     }

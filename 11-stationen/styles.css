@@ -22,8 +22,9 @@ footer{bottom:max(env(safe-area-inset-bottom),var(--edge))}
 #menu{font-size:14px;letter-spacing:.015em;font-weight:550;gap:15px;min-height:44px;text-shadow:0 1px 5px #0f201c}
 #menu svg{width:26px;height:20px;transition:transform .28s}
 #menu:hover svg{transform:translateX(-4px)}
-.copy{position:absolute;top:50.5%;left:var(--left);transform:translateY(-46%);width:48vw;z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .23s, visibility 0s .23s}
-.copy.shown{visibility:visible;opacity:1;transition:opacity .47s ease-out,visibility 0s;pointer-events:auto}
+.copy{position:absolute;top:50.5%;left:var(--left);transform:translateY(-46%);width:48vw;z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .40s cubic-bezier(.36,0,.42,1),visibility 0s .40s}
+.copy.shown{visibility:visible;opacity:1;transition:opacity .64s cubic-bezier(.22,.6,.35,1),visibility 0s;pointer-events:auto}
+.copy.shown.direct{transition-delay:.32s}
 .copy.shown p{pointer-events:auto}
 h1,h2,.heroTitle{font-family:News,Georgia,serif;font-size:min(8.08vw,14.4vh,166px);font-weight:385;letter-spacing:-.018em;word-spacing:.025em;line-height:.96;font-optical-sizing:auto;text-shadow:0 .04em .25em rgba(5,13,8,.08)}
 em{font-weight:365}
@@ -35,17 +36,15 @@ em{font-weight:365}
 .folio{display:flex;gap:14px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:#f5f4e3;margin-bottom:clamp(16px,3.5vh,42px)}
 .folio:before{content:"";height:1.5px;width:32px;background:var(--orange)}
 
-.detail .fold{clip-path:inset(0 0 100%);transition:clip-path .22s ease-in;overflow:visible}
-.detail.shown .fold{clip-path:inset(0 -10px -14% -10px);transition:clip-path .54s cubic-bezier(.27,.75,.22,1) .055s}
-#pin{position:absolute;z-index:4;transform:translate(-50%,-50%);width:54px;height:54px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;border-radius:50%;filter:drop-shadow(0 2px 6px #10150770)}
-#pin.visible{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+#pin{position:absolute;z-index:4;transform:translate(-50%,-50%);width:54px;height:54px;opacity:0;visibility:hidden;transition:opacity .32s,visibility 0s .32s;border-radius:50%;filter:drop-shadow(0 2px 6px #10150770)}
+#pin.visible{opacity:1;visibility:visible;transition:opacity .55s,visibility 0s}
 #pin:before{content:"";position:absolute;inset:2px;border-radius:50%;border:1px solid #fff9ebbc;transition:transform .3s;background:#1424122e}
 #pin:hover:before{transform:scale(1.13)}
 #pin span{background:var(--orange);color:#152414;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;position:relative}
 #pin span:before,#pin span:after{content:"";grid-area:1/1;height:1.7px;width:14px;background:currentColor;border-radius:2px}
 #pin span:after{transform:rotate(90deg);transition:transform .3s}
 #pin[aria-expanded=true] span:after{transform:rotate(0)}
-#leader{position:absolute;width:100%;height:100%;inset:0;overflow:visible;pointer-events:none;z-index:1;opacity:0;transition:opacity .2s}
+#leader{position:absolute;width:100%;height:100%;inset:0;overflow:visible;pointer-events:none;z-index:1;opacity:0;transition:opacity .32s}
 #leader path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .26s ease-in}
 #leader.on{opacity:1}
 #leader.on path{stroke-dashoffset:0;transition:stroke-dashoffset .45s ease-out}
